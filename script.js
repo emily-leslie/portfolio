@@ -374,7 +374,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     cursor.style.translate = `${x}px ${y}px`;
     window.mouseAt = [x, y];
   };
-  if (window.pageWas?.mouse) appearAt(...window.pageWas.mouse); /* still where it was on the last page */
+  if (window.pageWas?.mouse) { /* still where it was on the last page, and just as big */
+    document.querySelector('.ghost .cursor')?.remove();
+    cursor.classList.toggle('hover', !!window.pageWas.big);
+    appearAt(...window.pageWas.mouse);
+  }
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     appearAt(e.clientX, e.clientY);
@@ -695,12 +699,12 @@ function stickOn(el, from, place) {
 }
 
 /* Where stickers are kept.
-   - On the shared preview link: a small shared database, so everyone sees them.
-   - Opened as a plain file: only this browser remembers your own sticker.
-   When the site goes public, connect() is the only part that needs changing:
-   it must return { save(sticker), forget() } and call onList(stickers, own). */
+   - On the real website: api/stickers.mjs keeps them in a database, so everyone sees them.
+   - On the Claude preview link: a small shared database there.
+   - Opened as a plain file: only this browser remembers your own sticker. */
 async function connect(onList) {
   if (!pile) return null;
+  if (!window.claude) return /^http/.test(location.protocol) ? connectSite(onList) : null;
   const [db, user] = await Promise.all([window.claude?.use('db'), window.claude?.use('user')]);
   const id = await user?.id();
   if (!db) return null;
@@ -723,6 +727,22 @@ async function connect(onList) {
     },
     isOwner: () => user.isOwner(),
     async forget() { if (await user.isOwner()) await own.delete(); },
+  };
+}
+
+async function connectSite(onList) {
+  const answer = await fetch('/api/stickers');
+  const { ready, stickers } = await answer.json();
+  if (!ready) return null; /* no database connected yet */
+  onList(stickers.map((d) => clean(d, d?.id)).filter(Boolean), undefined);
+  return {
+    async save({ radius, ratio, count, color, texture, place }) {
+      const sent = await fetch('/api/stickers', { method: 'POST', body: JSON.stringify({ radius, ratio, count, color, texture, place }) });
+      if (!sent.ok) throw new Error('not saved');
+      return (await sent.json()).id;
+    },
+    isOwner: () => false,
+    forget() {},
   };
 }
 
@@ -755,9 +775,9 @@ $('.maker-done').addEventListener('click', async () => {
   try {
     const store = await shared;
     if (store) {
-      await store.save(mine);
-      placed.delete('me'); placed.set(store.id, el);
-      mine = { ...mine, id: store.id };
+      const id = await store.save(mine) || store.id;
+      placed.delete('me'); placed.set(id, el);
+      mine = { ...mine, id };
       remember(mine);
     }
   } catch (e) {
@@ -779,6 +799,18 @@ async function reset() {
 again.addEventListener('click', reset);
 again.hidden = location.protocol !== 'file:';
 shared.then(async (store) => { if (await store?.isOwner()) again.hidden = false; }).catch(() => {});
+/* made a sticker before the database was there, or while offline? Share it now */
+shared.then(async (store) => {
+  if (!store || window.claude || saving || mine?.id !== 'me') return;
+  saving = true;
+  try {
+    const id = await store.save(mine), el = placed.get('me');
+    if (el) { placed.delete('me'); placed.set(id, el); }
+    mine = { ...mine, id };
+    remember(mine);
+  } catch (e) {}
+  saving = false;
+}).catch(() => {});
 if (new URLSearchParams(location.search).has('reset')) reset();
 }
 
@@ -1048,7 +1080,7 @@ const savePage = () => {
     const box = nav.getBoundingClientRect(), name = $('.nav-name');
     sessionStorage.setItem('page-was', JSON.stringify({
       path: location.pathname, at: Date.now(), html: moving ? copyPage() : '', scroll: scrollY, width: page.clientWidth,
-      mouse: page.classList.contains('has-cursor') ? window.mouseAt : null,
+      mouse: page.classList.contains('has-cursor') ? window.mouseAt : null, big: !!$('.cursor.hover'),
       nav: nav.classList.contains('away') ? null : {
         w: box.width, h: box.height, r: getComputedStyle(nav).borderRadius,
         x: name.offsetWidth ? name.getBoundingClientRect().left : null,
