@@ -21,9 +21,21 @@
       ghost.inert = true;
       ghost.style.width = `${was.width}px`;
       ghost.innerHTML = was.html;
+      /* the star cursor carries on too, and follows the mouse until script.js takes over */
+      if (was.mouse) {
+        page.classList.add('has-cursor');
+        ghost.insertAdjacentHTML('beforeend', `<div class="cursor on ${was.big ? 'hover' : ''}"><img class="cursor-star" src="images/cursor.svg" alt=""></div>`);
+        const star = ghost.lastElementChild;
+        const follow = () => { star.style.translate = `${was.mouse[0]}px ${was.mouse[1]}px`; };
+        follow();
+        document.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'mouse' && star.isConnected) { was.mouse = [e.clientX, e.clientY]; follow(); }
+        });
+      }
       page.append(ghost);
       ghost.scrollTop = was.scroll;
       setTimeout(() => { ghost.remove(); page.classList.remove('arriving'); }, 4000); /* just in case */
     }
   } catch (e) {}
+  page.style.cursor = ''; /* styles.css hides the mouse from here on */
 })();

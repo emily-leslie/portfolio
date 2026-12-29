@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>/* keep the normal mouse hidden from the very first moment, if the star was showing on the last page */
+    try { if (JSON.parse(sessionStorage.getItem('page-was')).mouse) document.documentElement.style.cursor = 'none'; } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flux — Emily Ayson</title>
   <meta name="description" content="Case study: a smartwatch app that trains the brain’s sense of time through haptic feedback, by Emily Ayson.">
@@ -250,7 +253,7 @@
       <img class="next-logo" data-enter src="images/flux/echo-logo.webp" width="224" height="224" alt="">
       <div class="next-text" data-enter>
         <p class="label">NEXT UP</p>
-        <h2><span class="symbol" aria-hidden="true">✦</span> Ending Community Homelessness Coalition (ECHO)</h2>
+        <h2><span class="symbol" aria-hidden="true">✦</span> <span class="wide-only">Ending Community Homelessness Coalition (</span>ECHO<span class="wide-only">)</span></h2>
         <p class="body">A website redesign that makes homelessness resources easier to find.</p>
       </div>
       <a class="explore" href="echo.html" data-enter aria-label="Explore Ending Community Homelessness Coalition (ECHO)">EXPLORE! <img src="images/echo/arrow-out.svg" alt=""></a>

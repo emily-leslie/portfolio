@@ -1238,3 +1238,10 @@ h1 .marker img { left: -.12em; top: .92em; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .loader { display: none; }
 }
+
+/* Phones: the page stops at the end of the footer instead of bouncing past it
+   (and if a phone does bounce, the footer's color is behind it, not white) */
+@media (max-width: 699px) {
+  html { background: var(--cream); overscroll-behavior-y: none; }
+  .wide-only { display: none; }
+}
