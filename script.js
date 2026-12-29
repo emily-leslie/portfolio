@@ -8,7 +8,18 @@
    9. Menu: hiding + page change 10. Things fading in
    11. The list of sections      12. Carousels, video, big pictures
    13. Case studies: slideshow + tabs
+   14. Going from page to page without reloading
    ============================================================ */
+
+/* Everything up to section 14 runs once for each page you open. */
+function startPage() {
+/* These listen to the whole window, so they have to stop when you go to another page. */
+const leaving = new AbortController();
+window.leavePage = () => leaving.abort();
+const onWindow = (type, run, options) => window.addEventListener(type, run, { ...options, signal: leaving.signal });
+const onDocument = (type, run, options) => document.addEventListener(type, run, { ...options, signal: leaving.signal });
+const onceLoaded = (run) => { if (document.readyState === 'complete') run(); else onWindow('load', run, { once: true }); };
+
 const $ = (selector) => document.body.querySelector(selector);
 const $$ = (selector) => [...document.body.querySelectorAll(selector)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,8 +35,8 @@ function setMenu(open) {
 if (toggle) {
 toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setMenu(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+onDocument('click', (e) => { if (!nav.contains(e.target)) setMenu(false); });
+onDocument('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 }
 
 /* ---------- 2. "Coming soon" links ---------- */
@@ -306,7 +317,7 @@ pencil.addEventListener('pointercancel', drop);
 
 /* If the window changes width, put the pencil back where it started */
 let lastWidth = innerWidth;
-addEventListener('resize', () => {
+onWindow('resize', () => {
   if (innerWidth === lastWidth) return;
   finishDrawing();
   lastWidth = innerWidth;
@@ -379,7 +390,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     cursor.classList.toggle('hover', !!window.pageWas.big);
     appearAt(...window.pageWas.mouse);
   }
-  document.addEventListener('pointermove', (e) => {
+  onDocument('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     appearAt(e.clientX, e.clientY);
     const el = e.target instanceof Element ? e.target : document.body;
@@ -403,7 +414,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     if (text && active !== wasActive) cursor.style.setProperty('--spin', `${++spins * 360}deg`);
     wasActive = active;
   });
-  document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+  document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('on'), { signal: leaving.signal });
 }
 
 /* ---------- 5. Sticker maker ---------- */
@@ -876,8 +887,8 @@ const checkBehind = () => {
     return r.top < menu.bottom && r.bottom > menu.top;
   }));
 };
-addEventListener('scroll', checkBehind, { passive: true });
-addEventListener('resize', checkBehind);
+onWindow('scroll', checkBehind, { passive: true });
+onWindow('resize', checkBehind);
 checkBehind();
 
 /* ---------- 8. Photo comments (Me! page) ---------- */
@@ -905,8 +916,8 @@ comments.forEach((comment) => {
   comment.addEventListener('click', (e) => { if (!mouse(e)) openComment(comment, !comment.classList.contains('open')); });
 });
 if (comments.length) {
-  document.addEventListener('click', (e) => { if (!e.target.closest('.comment')) comments.forEach((c) => openComment(c, false)); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') comments.forEach((c) => openComment(c, false)); });
+  onDocument('click', (e) => { if (!e.target.closest('.comment')) comments.forEach((c) => openComment(c, false)); });
+  onDocument('keydown', (e) => { if (e.key === 'Escape') comments.forEach((c) => openComment(c, false)); });
 }
 
 /* ---------- 9. Menu: hiding on scroll, and changing pages ---------- */
@@ -916,7 +927,7 @@ const moving = page.classList.contains('anim');
 
 /* Scroll down: the menu slides away. Scroll up: it comes back. */
 let lastY = scrollY;
-addEventListener('scroll', () => {
+onWindow('scroll', () => {
   const y = Math.min(Math.max(0, scrollY), page.scrollHeight - innerHeight); /* ignore iPhone's bounce */
   if (performance.now() < 500 || nav.classList.contains('open')) { lastY = y; return; }
   if (y < 80) nav.classList.remove('away');
@@ -1074,28 +1085,25 @@ function copyPage() {
   }).join('');
   return html.replaceAll('texture-', 'old-texture-').replaceAll('images/old-texture-', 'images/texture-');
 }
-const savePage = () => {
+const describePage = () => {
   closeBig(true);
-  try {
-    const box = nav.getBoundingClientRect(), name = $('.nav-name');
-    sessionStorage.setItem('page-was', JSON.stringify({
-      path: location.pathname, at: Date.now(), html: moving ? copyPage() : '', scroll: scrollY, width: page.clientWidth,
-      mouse: page.classList.contains('has-cursor') ? window.mouseAt : null, big: !!$('.cursor.hover'),
-      nav: nav.classList.contains('away') ? null : {
-        w: box.width, h: box.height, r: getComputedStyle(nav).borderRadius,
-        x: name.offsetWidth ? name.getBoundingClientRect().left : null,
-      },
-    }));
-  } catch (e) {}
+  const box = nav.getBoundingClientRect(), name = $('.nav-name');
+  return {
+    path: location.pathname, at: Date.now(), html: moving ? copyPage() : '', scroll: scrollY, width: page.clientWidth,
+    mouse: page.classList.contains('has-cursor') ? window.mouseAt : null, big: !!$('.cursor.hover'),
+    nav: nav.classList.contains('away') ? null : {
+      w: box.width, h: box.height, r: getComputedStyle(nav).borderRadius,
+      x: name.offsetWidth ? name.getBoundingClientRect().left : null,
+    },
+  };
 };
-addEventListener('pagehide', savePage);
+window.describePage = describePage; /* for section 14 */
+const savePage = () => { try { sessionStorage.setItem('page-was', JSON.stringify(describePage())); } catch (e) {} };
+onWindow('pagehide', savePage);
 /* also the moment a link is clicked: some browsers open the next page before this one says goodbye */
-addEventListener('click', (e) => {
-  const link = e.target.closest?.('a[href]');
-  if (link && !e.defaultPrevented && !link.target && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && /\.html($|[?#])/.test(link.href)) savePage();
-});
+onWindow('click', (e) => { if (linkToPage(e) && !canSwap) savePage(); });
 /* the browser's Back button can wake up the old page as it was: only the menu needs to change size */
-addEventListener('pageshow', (e) => {
+onWindow('pageshow', (e) => {
   if (!e.persisted) return;
   let was = null;
   try { was = JSON.parse(sessionStorage.getItem('page-was')); } catch (err) {}
@@ -1104,7 +1112,7 @@ addEventListener('pageshow', (e) => {
 });
 /* Once this page is done loading, fetch the first big pictures of the other pages,
    so they are ready the moment you go there */
-addEventListener('load', () => setTimeout(() => {
+onceLoaded(() => setTimeout(() => {
   ['me-portrait', 'sketchbook/move-in', 'sketchbook/winter-26', 'echo/hero', 'treereq/hero', 'flux/hero', 'card-echo', 'card-treereq'].forEach((name) => { new Image().src = `images/${name}.webp`; });
 }, 1500));
 const setMenuClosed = () => { if (toggle) setMenu(false); };
@@ -1179,8 +1187,8 @@ if (contents) {
     links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     bar.style.translate = `0 ${links[now].offsetTop}px`;
   };
-  addEventListener('scroll', mark, { passive: true });
-  addEventListener('resize', mark);
+  onWindow('scroll', mark, { passive: true });
+  onWindow('resize', mark);
   mark();
 }
 
@@ -1516,13 +1524,13 @@ function closeBig(now = false) {
   if (item.matches(FRAMES)) frame.firstChild.animate([{}, { scale: home.width / parseFloat(frame.firstChild.style.width) }], slow);
   frame.animate([{}, { ...px(home, radius), boxShadow: '0 0 0 #0000' }], slow).finished.then(() => { fades.forEach((f) => f.cancel()); finish(); }, finish);
 }
-addEventListener('resize', () => {
+onWindow('resize', () => {
   if (!bigItem) return;
   const frame = bigBox.querySelector('.lightbox-frame'), to = bigSize(bigItem);
   if (bigItem.matches(FRAMES)) { const w = bigItem.offsetWidth; Object.assign(frame.firstChild.style, { width: `${w}px`, scale: to.width / w }); }
   Object.assign(frame.style, px(to, ''));
 });
-document.addEventListener('keydown', (e) => {
+onDocument('keydown', (e) => {
   if (!bigItem) return;
   if (e.key === 'Escape') { bigBox.byKey = true; closeBig(); }
   /* keys that would scroll the page behind */
@@ -1561,7 +1569,7 @@ $$('.rounds').forEach((box) => {
      you get here, so no slide has to wait for its pictures while it moves */
   const pics = [...box.querySelectorAll('img')];
   const fetchAll = () => pics.forEach((pic) => { pic.loading = 'eager'; });
-  if (document.readyState === 'complete') fetchAll(); else addEventListener('load', fetchAll, { once: true });
+  onceLoaded(fetchAll);
   new IntersectionObserver(([entry], watcher) => {
     if (!entry.isIntersecting) return;
     watcher.disconnect();
@@ -1793,3 +1801,105 @@ $$('.tabs').forEach((box) => {
   new ResizeObserver(again).observe(list);
   setTimeout(() => list.classList.add('glide'), 100);
 });
+}
+
+/* ---------- 14. Going from page to page without reloading ---------- */
+
+/* When a browser opens a new page it shows its own arrow for a moment, whatever the page
+   says, so the star cursor would flicker. On the website, a click on a link to another page
+   therefore fetches that page and swaps it in. If that can't work (opened as a plain file,
+   or no connection), the link simply opens the normal way. */
+const canSwap = /^http/.test(location.protocol) && !window.claude;
+
+/* a plain click on a link to one of the site's own pages? */
+function linkToPage(e) {
+  const link = e.target.closest?.('a[href]');
+  if (!link || e.defaultPrevented || e.button || link.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+  return isPage(link) ? link : null;
+}
+const isPage = (link) => link.protocol === location.protocol && link.host === location.host && link.pathname !== location.pathname && /\/([\w-]*|[\w-]+\.html)$/.test(link.pathname);
+
+/* addresses without .html: /sketchbook, and just / for the homepage (vercel.json does the rest) */
+function tidyLinks() {
+  if (!canSwap) return;
+  document.querySelectorAll('a[href*=".html"]').forEach((link) => {
+    if (link.host === location.host) link.href = link.pathname.replace(/(index)?\.html$/, '') + link.hash;
+  });
+}
+
+/* fetch a page as soon as the mouse is on its link, so the click feels instant */
+const fetched = new Map();
+function getPage(url) {
+  const key = url.split('#')[0];
+  if (!fetched.has(key)) {
+    const page = fetch(key).then((answer) => { if (!answer.ok) throw new Error(answer.status); return answer.text(); });
+    page.catch(() => fetched.delete(key));
+    fetched.set(key, page);
+  }
+  return fetched.get(key);
+}
+
+let trip = 0, shownPath = location.pathname;
+async function goTo(url, scroll = 0, back = false) {
+  const mine = ++trip;
+  let next;
+  try {
+    next = new DOMParser().parseFromString(await getPage(url), 'text/html');
+    if (!next.querySelector('main')) throw new Error('not a page');
+  } catch (e) {
+    if (mine === trip) location.href = url;
+    return;
+  }
+  if (mine !== trip) return; /* something else was clicked in the meantime */
+  const was = window.describePage();
+  window.leavePage();
+  if (!back) {
+    history.scrollRestoration = 'manual';
+    history.replaceState({ y: scrollY }, '');
+    history.pushState({ y: 0 }, '', url);
+  }
+  shownPath = location.pathname;
+  document.title = next.title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', next.querySelector('meta[name="description"]')?.content || '');
+  window.pageWas = was;
+  window.loaderEnds = 0;
+  document.documentElement.classList.add('skip-loader');
+  document.querySelectorAll('.ghost').forEach((old) => old.remove());
+  window.showLastPage(was);
+  document.body.replaceWith(document.adoptNode(next.body));
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  scrollTo({ top: target && !back ? target.getBoundingClientRect().top - 90 : scroll, behavior: 'instant' });
+  /* keyboards and screen readers start at the top of the new page */
+  document.body.tabIndex = -1;
+  document.body.style.outline = 'none';
+  document.body.focus({ preventScroll: true });
+  document.body.removeAttribute('tabindex');
+  startPage();
+  tidyLinks();
+}
+
+startPage();
+tidyLinks();
+if (canSwap) {
+  addEventListener('click', (e) => {
+    const link = linkToPage(e);
+    if (!link) return;
+    e.preventDefault();
+    goTo(link.href);
+  });
+  const early = (e) => { const link = e.target.closest?.('a[href]'); if (link && isPage(link)) getPage(link.href); };
+  document.addEventListener('pointerover', early, { passive: true });
+  document.addEventListener('focusin', early);
+  /* the browser's Back and Forward buttons */
+  addEventListener('popstate', (e) => {
+    if (location.pathname !== shownPath) goTo(location.href, e.state?.y || 0, true);
+    else trip++;
+  });
+  /* remember how far down you were on each page */
+  let resting;
+  addEventListener('scroll', () => {
+    clearTimeout(resting);
+    resting = setTimeout(() => { if (location.pathname === shownPath) history.replaceState({ y: scrollY }, ''); }, 200);
+  }, { passive: true });
+  addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; });
+}

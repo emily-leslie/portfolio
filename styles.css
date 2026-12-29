@@ -882,7 +882,7 @@ h1 .marker img { left: -.12em; top: .92em; }
 
 /* ============ TABLET (and small laptops) ============ */
 @media (max-width: 1239px) {
-  :root { --side: 40px; }
+  :root { --side: max(40px, env(safe-area-inset-left), env(safe-area-inset-right)); }
   .nav { padding: 8.5px 31.5px; }
   .nav-links > a { height: 45px; }
   .hero { height: 540px; }
@@ -1239,9 +1239,12 @@ h1 .marker img { left: -.12em; top: .92em; }
   .loader { display: none; }
 }
 
-/* Phones: the page stops at the end of the footer instead of bouncing past it
-   (and if a phone does bounce, the footer's color is behind it, not white) */
-@media (max-width: 699px) {
-  html { background: var(--cream); overscroll-behavior-y: none; }
-  .wide-only { display: none; }
+@media (max-width: 699px) { .wide-only { display: none; } }
+
+/* Phones and tablets: Safari fills the strip behind its toolbar with the page's own color.
+   So that color matches the footer, and the white of the page is painted on top of it.
+   (--side keeps things clear of the camera when a phone is turned sideways.) */
+@media (max-width: 1239px) {
+  html { background: #f8f6f2; }
+  body { background: url(images/paper.png) left top / 360px, url(images/graph-paper.svg) left top, linear-gradient(#fff, #fff) #f8f6f2; }
 }
