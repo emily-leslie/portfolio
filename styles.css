@@ -388,6 +388,9 @@ h1 .marker img { left: -.12em; top: .92em; }
 .columns > div > .small { border-radius: 9.84px; }
 .columns > div > .plain { border-radius: 0; }
 .columns > div > .bear { width: 87.29%; }
+/* visual identities: white pictures, so they get a thin line that shows their round corners */
+#visual-identities .plain { padding: 14px; object-fit: contain; background: #fff; border: 1.5px solid var(--line); border-radius: 15px; }
+#visual-identities .carousel-view { border-radius: 15px; }
 .columns > div > img { cursor: zoom-in; }
 
 /* round white buttons (carousel arrows, video, closing a big picture) */
