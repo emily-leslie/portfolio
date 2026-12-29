@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emily Ayson — Product Designer</title>
+  <meta name="description" content="Emily Ayson is a product designer solving real problems through digital experiences.">
+  <link rel="icon" href="images/star-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="start.js"></script>
+</head>
+<body>
+
+  <!-- ============ LOADING SCRIBBLE ============ -->
+  <div class="loader" aria-hidden="true"></div>
+  <script src="loader.js"></script>
+
+  <!-- ============ TOP NAVIGATION ============
+       data-soon="..." means "this link has no destination yet".
+       When a page is ready: change href="#" to the real address
+       and delete the data-soon="..." part. -->
+  <nav class="nav" aria-label="Main">
+    <div class="nav-header">
+      <a class="nav-name" href="#top"><img src="images/star-logo.svg" alt=""> EMILY AYSON</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <img class="icon-open" src="images/menu.svg" alt="">
+        <img class="icon-close" src="images/close.svg" alt="">
+      </button>
+    </div>
+    <div class="nav-panel"><div class="nav-links" id="nav-links">
+      <a class="orange" href="#work">
+        <span class="nav-icon"><img src="images/nav-work.svg" alt=""><img src="images/nav-work-hover.svg" alt=""><img src="images/menu-work.svg" alt=""></span>
+        <span>Work</span>
+      </a>
+      <a class="green" href="sketchbook.html">
+        <span class="nav-icon"><img src="images/nav-sketchbook.svg" alt=""><img src="images/nav-sketchbook-hover.svg" alt=""><img src="images/menu-sketchbook.svg" alt=""></span>
+        <span>Sketchbook</span>
+      </a>
+      <a class="blue" href="me.html">
+        <span class="nav-icon"><img src="images/nav-me.svg" alt=""><img src="images/nav-me-hover.svg" alt=""><img src="images/menu-me.svg" alt=""></span>
+        <span>Me!</span>
+      </a>
+      <a class="orange" href="#" data-soon="Resume">
+        <span class="nav-icon"><img src="images/nav-resume.svg" alt=""><img src="images/nav-resume-hover.svg" alt=""><img src="images/menu-resume.svg" alt=""></span>
+        <span>Resume</span>
+      </a>
+      <div class="nav-social">
+        <a href="https://www.linkedin.com/in/emily-ayson/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><img src="images/menu-linkedin.svg" alt=""></a>
+        <a href="mailto:emiayson007@gmail.com" aria-label="Email"><img src="images/menu-email.svg" alt=""></a>
+      </div>
+    </div></div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ============ HERO (intro) ============ -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1><span class="word" data-enter="word" data-wait="0">hey,</span> <span class="word" data-enter="word" data-wait="90">i’m</span> <span class="word" data-enter="word" data-wait="180"><span class="marker">emily ayson<img src="images/highlighter-name.svg" alt=""></span>!</span></h1>
+          <p class="body" data-enter data-wait="420"><b>Product designer</b> solving <b>real</b> problems through <b>digital</b> experiences.</p>
+          <p class="label status" data-enter data-wait="560">
+            <span><span class="only-mobile">✧ </span>Available <em>Summer 2027</em></span>
+            <span>✦ Cognitive Science <em>@ UCLA</em></span>
+          </p>
+        </div>
+
+        <!-- Doodles + stickers (decoration only) -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="art doodle" data-enter="draw"><span><i><picture>
+            <source media="(max-width: 699px)" srcset="images/doodle-mobile.svg"><img src="images/doodle.svg" alt="">
+          </picture></i></span></div>
+          <svg class="ink"></svg>
+          <div class="art pencil" data-drag data-enter="draw"><picture>
+            <source media="(max-width: 699px)" srcset="images/pencil-mobile.svg"><img src="images/pencil.svg" alt="" draggable="false">
+          </picture></div>
+          <div class="art star-dark" data-enter="sticker" data-wait="800"><picture>
+            <source media="(max-width: 699px)" srcset="images/star-dark-mobile.svg"><img src="images/star-dark.svg" alt="" draggable="false">
+          </picture></div>
+          <div class="art star-light" data-enter="sticker" data-wait="640"><span><i><picture>
+            <source media="(max-width: 699px)" srcset="images/star-light-mobile.svg"><img src="images/star-light.svg" alt="" draggable="false">
+          </picture></i></span></div>
+          <div class="art sparks" data-enter="pop" data-wait="960"><span><i><picture>
+            <source media="(max-width: 699px)" srcset="images/sparks-mobile.svg"><img src="images/sparks.svg" alt="">
+          </picture></i></span></div>
+        </div>
+
+        <!-- Draw or erase with the big pencil -->
+        <div class="tools" role="group" aria-label="Pencil" data-enter="pop" data-wait="1100">
+          <button type="button" class="tool" data-tool="draw" aria-pressed="true"><svg viewBox="0 0 23.677 25.596" width="23.68" height="25.6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2.85788 17.9407L17.2857 2.19999C17.8557 1.60494 18.6166 1.27701 19.4055 1.28641C20.1944 1.29582 20.9485 1.64181 21.5065 2.25031C22.0644 2.8588 22.3818 3.68143 22.3906 4.54203C22.3995 5.40264 22.0991 6.23281 21.5538 6.85479L7.12361 22.5955C6.79443 22.9546 6.37516 23.1994 5.91864 23.299L1.28623 24.31L2.21295 19.2552C2.30427 18.7572 2.52867 18.2998 2.85788 17.9407Z" stroke-width="2.57243" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.8455 5.65985L18.3826 9.51849" stroke-width="2.57243"/></svg><span>draw</span></button>
+          <button type="button" class="tool" data-tool="erase" aria-pressed="false"><svg viewBox="0 0 36.235 37.522" width="36.23" height="37.52" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.18424 19.9184C6.70199 20.4008 6.43107 21.055 6.43107 21.7371C6.43107 22.4192 6.70199 23.0734 7.18424 23.5558L12.1465 28.518H7.93797C7.59684 28.518 7.26969 28.6535 7.02847 28.8948C6.78726 29.136 6.65175 29.4631 6.65175 29.8043C6.65175 30.1454 6.78726 30.4725 7.02847 30.7137C7.26969 30.955 7.59684 31.0905 7.93797 31.0905H28.5174C28.8585 31.0905 29.1857 30.955 29.4269 30.7137C29.6681 30.4725 29.8036 30.1454 29.8036 29.8043C29.8036 29.4631 29.6681 29.136 29.4269 28.8948C29.1857 28.6535 28.8585 28.518 28.5174 28.518H16.7743L29.0126 16.2797C29.4948 15.7973 29.7658 15.1431 29.7658 14.461C29.7658 13.7789 29.4948 13.1247 29.0126 12.6423L23.5552 7.18489C23.3163 6.9459 23.0327 6.75633 22.7205 6.62699C22.4083 6.49764 22.0737 6.43107 21.7358 6.43107C21.3979 6.43107 21.0633 6.49764 20.7512 6.62699C20.439 6.75633 20.1554 6.9459 19.9165 7.18489L7.18424 19.9184ZM12.7484 17.9917L9.00295 21.7371L14.4604 27.1932L18.2045 23.4491L12.7484 17.9917ZM14.5671 16.173L20.0245 21.6304L27.1926 14.461L21.7365 9.00359L14.5671 16.173Z"/></svg><span>erase</span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ SELECTED WORK ============ -->
+    <section class="work" id="work">
+      <h2 data-enter><span class="symbol" aria-hidden="true">✧</span> selected work</h2>
+      <div class="cards">
+
+        <a class="card" href="echo.html">
+          <img class="card-image" data-enter src="images/card-echo.webp" alt="ECHO logo with website screens">
+          <span class="tags label" data-enter><span class="tag">ECHO</span><span><span class="tag">WEBSITE REDESIGN</span><span class="tag">B2C/B2B</span></span></span>
+          <h3 data-enter>A website redesign that makes homelessness resources easier to find</h3>
+        </a>
+
+        <a class="card" href="treereq.html">
+          <img class="card-image" data-enter src="images/card-treereq.webp" alt="TreeReq logo with app screens">
+          <span class="tags label" data-enter><span class="tag">TREEREQ</span><span><span class="tag">SHIPPED</span><span class="tag">0<span class="arrow">→</span>1</span></span></span>
+          <h3 data-enter>Transforming complex prerequisites into an intuitive visual experience</h3>
+        </a>
+
+        <a class="card" href="flux.html">
+          <img class="card-image" data-enter src="images/card-flux.webp" alt="Flux app shown on two smartwatches">
+          <span class="tags label" data-enter><span class="tag">FIGBUILD 2026 • FLUX</span><span><span class="tag">AI PROTOTYPING</span><span class="tag not-mobile">DESIGNATHON</span></span></span>
+          <h3 data-enter>Training the brain's sense of time with AI-assisted design</h3>
+        </a>
+
+        <div class="more">
+          <div class="art note" data-enter="sticker"><span>
+            <img class="note-paper" src="images/note.svg" alt="">
+            <p>...and more projects to come!</p>
+            <img class="note-fold" src="images/note-fold.svg" alt="">
+            <img class="note-line" src="images/note-line.svg" alt="">
+            <img class="note-line second" src="images/note-line.svg" alt="">
+          </span></div>
+          <div class="art note-doodle" data-enter="sticker"><span><i><img src="images/doodle-orange.svg" alt=""></i></span></div>
+          <div class="art note-star" data-enter="sticker"><span><i><img src="images/star-green.svg" alt=""></i></span></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-message">
+        <h2 data-enter>i’m <span class="marker">thrilled<img src="images/highlighter-thrilled.svg" alt=""></span> that you’re here! <em>:^)</em></h2>
+        <p class="body" data-enter>Feel free to reach out — let’s make something cool together!</p>
+        <div class="social" data-enter>
+          <a href="https://www.linkedin.com/in/emily-ayson/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><picture><source media="(max-width: 1239px)" srcset="images/linkedin-44.svg"><img src="images/linkedin.svg" alt=""></picture></a>
+          <a href="mailto:emiayson007@gmail.com" aria-label="Email"><picture><source media="(max-width: 1239px)" srcset="images/email-44.svg"><img src="images/email.svg" alt=""></picture></a>
+        </div>
+      </div>
+
+      <div class="maker" data-enter>
+        <!-- Screen 1: make a sticker -->
+        <div class="maker-edit">
+          <div class="maker-title">
+            <p>before you go — create your own star sticker!</p>
+            <button class="maker-done" type="button" aria-label="Done, add my sticker"><picture><source media="(max-width: 1239px)" srcset="images/done-44.svg"><img src="images/done.svg" alt=""></picture></button>
+          </div>
+          <div class="maker-stage">
+            <div class="maker-star"></div>
+            <div class="outline" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+          </div>
+          <div class="maker-window">
+            <div class="maker-tabs label">
+              <button type="button" data-tab="radius" aria-pressed="true">RADIUS</button>
+              <button type="button" data-tab="ratio" aria-pressed="false">RATIO</button>
+              <button type="button" data-tab="count" aria-pressed="false">COUNT</button>
+              <button type="button" data-tab="color" aria-pressed="false">COLOR</button>
+              <button type="button" data-tab="texture" aria-pressed="false">TEXTURE</button>
+            </div>
+            <div class="maker-panel"></div>
+          </div>
+        </div>
+        <!-- Screen 2: thank you -->
+        <div class="maker-thanks" hidden>
+          <div class="thanks-me">
+            <img class="me" src="images/me-sticker.svg" alt="Cartoon sticker of Emily with orange glasses">
+            <img class="me-sparks" src="images/sparks-white.svg" alt="">
+          </div>
+          <div class="thanks-text">
+            <p class="thanks-title" tabindex="-1">thanks for stopping by!</p>
+            <p>i enjoy every sticker equally :)</p>
+          </div>
+          <!-- Only you see this (site owner, or the page opened from your computer) -->
+          <button class="maker-again" type="button" hidden>↺ reset (only you see this)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visitors' stickers get added here by script.js -->
+    <div class="pile" data-enter="pile" aria-hidden="true"></div>
+  </footer>
+
+  <div class="toast label" role="status"></div>
+  <div class="cursor" aria-hidden="true">
+    <img class="cursor-star" src="images/cursor.svg" alt="">
+    <img class="cursor-star-white" src="images/cursor-white.svg" alt="">
+    <span></span>
+  </div>
+
+  <script src="script.js" onerror="document.documentElement.className = ''; document.querySelector('.ghost')?.remove()"></script>
+</body>
+</html>

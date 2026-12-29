@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECHO — Emily Ayson</title>
+  <meta name="description" content="Case study: a website redesign that makes homelessness resources easier to find, by Emily Ayson.">
+  <link rel="icon" href="images/star-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="start.js"></script>
+</head>
+<body>
+
+  <!-- ============ TOP NAVIGATION ============ -->
+  <nav class="nav crumbs" aria-label="Main">
+    <a class="nav-name" href="index.html"><img src="images/star-logo.svg" alt=""> EMILY AYSON</a>
+    <img class="chevron" src="images/chevron.svg" alt="">
+    <span aria-current="page">ECHO</span>
+  </nav>
+
+  <main id="top" class="case">
+
+    <!-- ============ INTRO ============ -->
+    <header class="case-intro">
+      <h1 data-enter data-wait="0"><span class="symbol" aria-hidden="true">✦</span> A website redesign that makes homelessness resources easier to find.</h1>
+      <p class="body not-mobile" data-enter data-wait="120">I worked as a product designer to overhaul ECHO’s website in 15 weeks, helping people in crisis, caseworkers, and policymakers actually find what they need. I owned the service provider and policymaker experiences, tying all four user groups together under one design system.</p>
+      <div class="case-facts" data-enter data-wait="240">
+        <div><h2 class="label">ROLE</h2><p>Product designer</p></div>
+        <div><h2 class="label">TOOLS</h2><p>Figma</p><p>User Testing</p><p>Notion</p></div>
+        <div><h2 class="label">TIMELINE</h2><p>May - August 2026</p><p class="light">(15 weeks)</p></div>
+        <div><h2 class="label">TEAM</h2><p>1 stakeholder</p><p>1 project manager</p><p>1 technical project manager</p><p>3 product designers</p><p>3 engineers</p></div>
+      </div>
+      <img class="case-hero busy" data-enter data-wait="360" src="images/echo/hero.webp" width="2440" height="846" alt="The ECHO logo between screens of the redesigned website">
+    </header>
+
+    <div class="case-body">
+      <!-- The list on the left (computers only). The orange bar follows as you scroll. -->
+      <nav class="contents label" aria-label="Case study sections" data-enter>
+        <i class="contents-bar" aria-hidden="true"></i>
+        <a href="#background">BACKGROUND</a>
+        <a href="#research">USER RESEARCH</a>
+        <a href="#scoping">SCOPING</a>
+        <a href="#challenge-1">DESIGN CHALLENGE #1</a>
+        <a href="#challenge-2">DESIGN CHALLENGE #2</a>
+        <a href="#iterations">ITERATIONS</a>
+        <a href="#solution">FINAL SOLUTION</a>
+        <a href="#reflection">REFLECTION</a>
+      </nav>
+
+      <article class="case-article">
+
+        <!-- ============ SNEAK PEEK ============ -->
+        <section>
+          <p class="label" data-enter>SNEAK PEEK</p>
+          <h2 data-enter>At a glance: improving resource discoverability</h2>
+          <div class="peeks">
+            <div class="peek peek-users busy" data-enter>
+              <img class="peek-laptop" src="images/echo/macbook.webp" width="1390" height="1042" alt="A laptop showing the new Documents &amp; Forms page" loading="lazy">
+              <img class="peek-doc one" src="images/echo/doc-privacy.webp" width="753" height="75" alt="" loading="lazy">
+              <img class="peek-doc two" src="images/echo/doc-procedures.webp" width="753" height="75" alt="" loading="lazy">
+              <div class="peek-text">
+                <h3>16,000+ users, clearer navigation</h3>
+                <p>12 responsive, dev-ready screens ready to be shipped to Wordpress.</p>
+              </div>
+            </div>
+            <div class="peek peek-tests busy" data-enter>
+              <div class="peek-art"><div>
+                <img class="peek-old" src="images/echo/dropdown.webp" width="930" height="325" alt="Before: a hover dropdown menu" loading="lazy">
+                <img class="peek-new" src="images/echo/landing.webp" width="1094" height="1094" alt="After: a Partners &amp; Providers landing page" loading="lazy">
+                <img class="peek-arrow" src="images/echo/arrow-curve.svg" alt="">
+              </div></div>
+              <div class="peek-text">
+                <h3>7 usability tests <span class="arrow">→</span> major navigation pivot</h3>
+                <p>Replaced buried dropdowns with dedicated landing pages across 4 personas.</p>
+              </div>
+            </div>
+            <div class="peek peek-wide busy" data-enter>
+              <div class="peek-text">
+                <h3>Built for service providers &amp; policymakers</h3>
+                <p>Updated language that actually matched user flows and elevated missing resources.</p>
+              </div>
+              <img class="peek-brief" src="images/echo/policy-brief.webp" width="807" height="285" alt="A policy brief card" loading="lazy">
+              <img class="peek-reports" src="images/echo/reports.webp" width="807" height="362" alt="A list of Continuum of Care reports" loading="lazy">
+              <img class="peek-list" src="images/echo/landing-buttons.webp" width="865" height="879" alt="Links to funding, documents, policies and more" loading="lazy">
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BACKGROUND ============ -->
+        <section id="background">
+          <p class="label" data-enter>BACKGROUND</p>
+          <h2 data-enter>Four completely different visitors across one clunky website</h2>
+          <p class="body" data-enter>ECHO (Ending Community Homelessness Coalition) coordinates the homelessness response system for Austin and Travis County, serving 16,000+ people.</p>
+          <p class="body apart" data-enter>The problem was that their website treated everyone the same:</p>
+          <div class="facts two">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-home.svg" alt=""><h3>Person experiencing homelessness</h3></div>
+              <p>On public Wi-Fi or a library computer, needing immediate, plain-language help.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-briefcase.svg" alt=""><h3>Service provider</h3></div>
+              <p>On desktop managing a heavy caseload, searching for documents and system updates.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-flag.svg" alt=""><h3>Policymaker</h3></div>
+              <p>On a deadline, looking for reports, timestamps, and downloadable data.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-person.svg" alt=""><h3>Community member</h3></div>
+              <p>A first-time visitor who doesn’t know housing jargon and just wants to help.</p>
+            </div>
+          </div>
+          <p class="body after" data-enter>All four were dropped into the exact same generic structure.</p>
+        </section>
+
+        <!-- ============ USER RESEARCH ============ -->
+        <section id="research">
+          <p class="label" data-enter>USER RESEARCH</p>
+          <h2 data-enter>What we heard from site visitors</h2>
+          <p class="body" data-enter>We surveyed 21 users before touching Figma. People found what they needed — they just hated getting there.</p>
+          <div class="facts">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-search.svg" alt=""><h3>72.7% found what they were looking for, but rated 2.1/4 for ease of use</h3></div>
+              <p>People worked around the site, not through it. Most eventually found what they needed, but rated ease of use way too low.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-home-green.svg" alt=""><h3>58.8% of visitors were experiencing homelessness</h3></div>
+              <p>Most visitors are in crisis, not browsing. They needed fast, plain-language answers — not dense pages to dig through.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-pin.svg" alt=""><h3>3 complaints tied for #1</h3></div>
+              <p>Navigation was as broken as the content: confusing menus tied with missing resources and unclear info (27% each), so a copy rewrite alone wouldn’t cut it.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PROBLEM STATEMENT ============ -->
+        <section class="problem" data-enter="problem" aria-label="Problem statement">
+          <i class="problem-bar" aria-hidden="true"></i>
+          <div class="problem-text"><div>
+            <p class="label">✦ PROBLEM STATEMENT</p>
+            <p class="problem-words">How might we design and develop an overhauled website that gives each user group the information and resources they actually need — making ECHO the go-to source for homelessness information in Austin?</p>
+          </div></div>
+        </section>
+
+        <!-- ============ SCOPING ============ -->
+        <section id="scoping">
+          <p class="label" data-enter>SCOPING</p>
+          <h2 data-enter>15 weeks to redesign... everything?</h2>
+          <p class="body" data-enter>We only had 15 weeks, so we put together a PRD to separate our nice-to-haves from our must-haves.</p>
+          <div class="panel timeline busy" data-enter>
+            <div class="swipe" tabindex="0" role="group" aria-label="Project timeline (scrolls sideways on phones)"><img class="plain" src="images/echo/timeline.webp" width="2280" height="540" loading="lazy" alt="A 15-week plan. Weeks 1 to 4: project scoping. 5 to 7: wireframing. 8 to 9: testing. 10 to 13: finalization. 14 to 15: handover, ending with demo day."></div>
+          </div>
+          <p class="body after" data-enter>Before designing a single screen, we moved two big items to stretch goals:</p>
+          <div class="facts two">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-chart.svg" alt=""><h3>Data dashboard revamp</h3></div>
+              <p>Required custom code, so we kept it as a separate tool and linked to it clearly from the main site.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-translate.svg" alt=""><h3>Fluent Spanish translation</h3></div>
+              <p>Nobody on the team was fluent, so we set up Google Translate so a Spanish speaker on ECHO’s team to proofread post-launch.</p>
+            </div>
+          </div>
+          <p class="body after" data-enter>Calling out those tradeoffs early kept us focused on the highest-impact problems: navigation, information architecture, and the persona-specific journeys.</p>
+        </section>
+
+        <!-- ============ DESIGN CHALLENGE 1 ============ -->
+        <section id="challenge-1">
+          <p class="label" data-enter>DESIGN CHALLENGE #1</p>
+          <h2 data-enter>Should navigation be organized by topic or by person?</h2>
+          <p class="body" data-enter>One of the challenges we encountered was how to set up the main navigation bar. We decided between two different options:</p>
+
+          <div class="panel option busy" data-enter>
+            <p class="label badge">OPTION 1: TOPIC-BASED NAVBAR</p>
+            <p class="body">Felt familiar for returning staff, but still forced people to guess where things lived.</p>
+            <div class="chips">
+              <span class="chip logo">ECHO Logo</span>
+              <span class="chip blue" data-pin="TOPIC 1">Get help</span>
+              <span class="chip orange" data-pin="TOPIC 2">About us</span>
+              <span class="chip green" data-pin="TOPIC 3">Data</span>
+              <span class="chip blue etc" data-pin="ETC...">Partners</span>
+              <span class="chip orange">Get Involved</span>
+              <span class="chip green">Donate</span>
+            </div>
+          </div>
+          <p class="body versus" data-enter>VS...</p>
+          <div class="panel option busy" data-enter>
+            <p class="label badge">OPTION 2: PERSONA-BASED NAVBAR</p>
+            <p class="body">Made self-selection obvious, but risked confusing people used to the old site.</p>
+            <div class="chips">
+              <span class="chip logo">ECHO Logo</span>
+              <span class="chip blue" data-pin="PERSONA 1">Homeless</span>
+              <span class="chip orange" data-pin="PERSONA 2">Service provider</span>
+              <span class="chip green" data-pin="PERSONA 3">Policymaker</span>
+              <span class="chip gray" data-pin="PERSONA 4">Community member</span>
+            </div>
+          </div>
+
+          <p class="body after" data-enter>So we built a hybrid: each tab corresponds to a persona, with cleaner wording that follows the original site’s logic.</p>
+          <div class="panel hybrid busy" data-enter>
+            <p class="label badge">THE 3RD OPTION: A HYBRID NAVBAR</p>
+            <div class="swipe" tabindex="0" role="group" aria-label="The new menu (scrolls sideways on phones)"><img src="images/echo/hybrid-navbar.webp" width="1560" height="127" loading="lazy" alt="The new menu: Get Help, Partners &amp; Providers, Data &amp; Research, Community, About"></div>
+          </div>
+          <div class="personas" data-enter>
+            <p class="body">We also added persona cards on the homepage so visitors could find resources that most clearly aligned with their needs.</p>
+            <svg class="personas-line" viewBox="0 0 95 16" aria-hidden="true"><path d="M1.5 8H88"/><circle cx="87" cy="8" r="8"/></svg>
+            <div class="shot personas-shot busy">
+              <img src="images/echo/persona-cards.webp" width="1503" height="946" loading="lazy" alt="Early homepage with four cards: I need help with housing, I’m a service provider, I’m a policymaker or donor, I want to get involved">
+              <svg class="dash" aria-hidden="true"><rect rx="5"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ DESIGN CHALLENGE 2 ============ -->
+        <section id="challenge-2">
+          <p class="label" data-enter>DESIGN CHALLENGE #2</p>
+          <h2 data-enter>Dropdowns, or landing pages?</h2>
+          <p class="body" data-enter>Next, we had to decide what happens when you actually click a tab.</p>
+          <div class="versions">
+            <div class="panel busy" data-enter>
+              <p class="label badge">01 DROPDOWNS</p>
+              <p class="body">Hover over a tab <span class="arrow">→</span> dropdown menu</p>
+              <div class="shot shot-dropdown">
+                <img src="images/echo/old-dropdown.webp" width="1368" height="304" loading="lazy" alt="Early design: hovering over Service Providers opens a dropdown menu">
+                <svg class="dash" aria-hidden="true"><rect rx="5"/></svg>
+              </div>
+            </div>
+            <div class="panel busy" data-enter>
+              <p class="label badge">02 LANDING PAGES</p>
+              <p class="body">Click on a tab <span class="arrow">→</span> landing page</p>
+              <div class="click">
+                <div class="shot"><img src="images/echo/wire-navbar.webp" width="1368" height="98" loading="lazy" alt="Early design: the menu"></div>
+                <div class="shot"><img src="images/echo/wire-landing.webp" width="1368" height="788" loading="lazy" alt="Early design: the Service Providers landing page"></div>
+                <svg class="click-arrow" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1.5V11M12 18V31M2.5 22L12 31.5L21.5 22"/></svg>
+              </div>
+              <p class="body caption">Service Providers landing page.</p>
+            </div>
+          </div>
+          <p class="body after" data-enter>Instead of making assumptions, we ran 7 moderated usability tests on UserTesting (one task per persona) to compare hover dropdowns against dedicated landing pages.</p>
+
+          <!-- The bar chart. --clicks sets how long each bar is. -->
+          <figure class="panel chart busy" data-enter>
+            <figcaption>
+              <h3>Avg. clicks to complete task</h3>
+              <span class="label chart-key"><span>passed</span><span class="bad">failed (&lt;50%)</span></span>
+              <span class="label chart-rate" aria-hidden="true">Success rate</span>
+            </figcaption>
+            <div class="chart-rows">
+              <div class="chart-grid" aria-hidden="true"><i style="--at: 2"></i><i style="--at: 4"></i><i style="--at: 6"></i><i style="--at: 8"></i></div>
+              <div class="chart-row" style="--clicks: 2.4">
+                <p><b>First-time visitor</b>Find what ECHO does</p>
+                <div class="chart-bar"><i></i><span class="label">2.4 clicks</span></div>
+                <span class="label chart-score"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M3.6 8L5.2 10.2Q6.2 11.4 7.2 10.2L11.4 4.2"/></svg>100%</span>
+              </div>
+              <div class="chart-row" style="--clicks: 4.6">
+                <p><b>Service provider</b>Find CoC funding docs</p>
+                <div class="chart-bar"><i></i><span class="label">4.6 clicks</span></div>
+                <span class="label chart-score"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M3.6 8L5.2 10.2Q6.2 11.4 7.2 10.2L11.4 4.2"/></svg>100%</span>
+              </div>
+              <div class="chart-row" style="--clicks: 5.4">
+                <p><b>Community member</b>Find volunteering options</p>
+                <div class="chart-bar"><i></i><span class="label">5.4 clicks</span></div>
+                <span class="label chart-score"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M3.6 8L5.2 10.2Q6.2 11.4 7.2 10.2L11.4 4.2"/></svg>100%</span>
+              </div>
+              <div class="chart-row bad" style="--clicks: 7.4">
+                <p><b>Policymaker</b>Find homelessness data</p>
+                <div class="chart-bar"><i></i><span class="label">7.4 clicks</span></div>
+                <span class="label chart-score"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M4 4L11 11M11 4L4 11"/></svg>43%</span>
+              </div>
+            </div>
+            <div class="label chart-scale" aria-hidden="true"><span style="--at: 0">0</span><span style="--at: 2">2</span><span style="--at: 4">4</span><span style="--at: 6">6</span><span style="--at: 8">8 clicks</span></div>
+          </figure>
+
+          <p class="body after" data-enter>The pattern was clear: the deeper a resource sat inside a hover menu, the harder it was to find — one user even called the data tab "hidden amongst everything else."</p>
+          <div class="shot missed busy" data-enter><div>
+            <img src="images/echo/old-data-menu.webp" width="1674" height="335" loading="lazy" alt="Reports &amp; Research, the last link inside the Data &amp; Research dropdown menu">
+            <svg class="dash" aria-hidden="true"><rect rx="5"/></svg>
+          </div></div>
+          <p class="body caption" data-enter>The most-missed resource participants failed to find.</p>
+          <p class="body after" data-enter>Instead of making people hunt through dropdowns, we pivoted to dedicated landing pages where every core resource sits out in the open.</p>
+        </section>
+
+        <!-- ============ ITERATIONS ============ -->
+        <section id="iterations">
+          <p class="label" data-enter>ITERATIONS</p>
+          <h2 data-enter>Four rounds of feedback later...</h2>
+          <p class="body" data-enter>Four rounds of stakeholder and user-testing feedback drove the biggest changes to the design.</p>
+
+          <!-- The slideshow. script.js (section 13) adds the arrows and the bars below. -->
+          <div class="rounds busy" data-enter role="group" aria-roledescription="carousel" aria-label="Four rounds of feedback, before and after">
+            <div class="rounds-view">
+              <div class="round-slide">
+                <h3 class="label badge">1/4: NAVIGATION STRUCTURE</h3>
+                <div class="change">
+                  <div><h4 class="label">BEFORE</h4>
+                    <div class="crop"><div class="shot bare zoom-menu"><img src="images/echo/dropdown.webp" width="930" height="325" loading="lazy" alt="A hover menu with four links"><svg class="dash" aria-hidden="true"><rect rx="4"/></svg></div></div>
+                    <p>Hover menu buried key resources.</p></div>
+                  <svg class="change-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 16H25.5M19 9.5L25.5 16L19 22.5"/></svg>
+                  <div><h4 class="label">AFTER</h4>
+                    <div class="crop"><div class="shot"><img src="images/echo/landing-small.webp" data-large="images/echo/landing.webp" width="760" height="760" loading="lazy" alt="The Partners &amp; Providers landing page"></div></div>
+                    <p>Dedicated landing pages fixed the 43% drop-off.</p></div>
+                </div>
+              </div>
+              <div class="round-slide">
+                <h3 class="label badge">2/4: HOMELESSNESS DASHBOARD</h3>
+                <div class="change">
+                  <div><h4 class="label">BEFORE</h4>
+                    <div class="crop"><div class="shot zoom-dashboard"><img src="images/echo/data-before-small.webp" data-large="images/echo/data-before.webp" width="760" height="803" loading="lazy" alt="Early Data &amp; Research page with the dashboard as one of three links"><svg class="dash" aria-hidden="true"><rect rx="4"/></svg></div></div>
+                    <p>Hidden as a regular navigation tab.</p></div>
+                  <svg class="change-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 16H25.5M19 9.5L25.5 16L19 22.5"/></svg>
+                  <div><h4 class="label">AFTER</h4>
+                    <div class="crop"><div class="shot button-dashboard"><img src="images/echo/data-after-small.webp" data-large="images/echo/data-after.webp" width="760" height="515" loading="lazy" alt="Final Data &amp; Research page with a dashboard button at the top"><svg class="dash" aria-hidden="true"><rect rx="4"/></svg></div></div>
+                    <p>Elevated to the header as ECHO’s most requested resource.</p></div>
+                </div>
+              </div>
+              <div class="round-slide">
+                <h3 class="label badge">3/4: HOMEPAGE FIRST IMPRESSION</h3>
+                <div class="change">
+                  <div><h4 class="label">BEFORE</h4>
+                    <div class="crop"><div class="shot sketch"><span class="solid">Nav Bar</span><span class="tall">Hero</span><span class="dashed">Persona Cards<svg class="dash" aria-hidden="true"><rect rx="4"/></svg></span><span class="dashed">Statistics<svg class="dash" aria-hidden="true"><rect rx="4"/></svg></span><span class="solid last">Footer</span></div></div>
+                    <p>No sense of impact or mission at a glance.</p></div>
+                  <svg class="change-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 16H25.5M19 9.5L25.5 16L19 22.5"/></svg>
+                  <div><h4 class="label">AFTER</h4>
+                    <div class="crop"><div class="shot sketch"><span class="solid">Nav Bar</span><span class="tall">Hero + Persona Cards</span><span class="dashed">Statistics<svg class="dash" aria-hidden="true"><rect rx="4"/></svg></span><span class="dashed">Current Initiatives<svg class="dash" aria-hidden="true"><rect rx="4"/></svg></span><span class="solid last">Footer</span></div></div>
+                    <p>Impact stats and current initiatives explain ECHO in seconds.</p></div>
+                </div>
+              </div>
+              <div class="round-slide">
+                <h3 class="label badge">4/4: UPDATED VOCABULARY</h3>
+                <div class="change">
+                  <div><h4 class="label">BEFORE</h4>
+                    <div class="crop"><div class="shot"><img src="images/echo/words-before-small.webp" data-large="images/echo/words-before.webp" width="760" height="669" loading="lazy" alt="Early links, such as Continuum of Care (CoC)"></div></div>
+                    <p>Outdated, internal-facing terminology.</p></div>
+                  <svg class="change-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 16H25.5M19 9.5L25.5 16L19 22.5"/></svg>
+                  <div><h4 class="label">AFTER</h4>
+                    <div class="crop"><div class="shot"><img src="images/echo/words-after-small.webp" data-large="images/echo/words-after.webp" width="760" height="687" loading="lazy" alt="Final links, such as Funding Opportunities"></div></div>
+                    <p>Rewritten to match what service providers actually looked for.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ FINAL SOLUTION ============ -->
+        <section id="solution" class="solution">
+          <svg class="dash" aria-hidden="true"><rect rx="15"/></svg>
+          <div>
+            <p class="label" data-enter>FINAL SOLUTION</p>
+            <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> Unifying access to homelessness resources in Austin</h2>
+            <p class="body" data-enter>We replaced buried dropdowns, confusing categories, and clunky formatting with streamlined landing pages — powered by one unified design system across every persona.</p>
+            <div class="panel before-after busy" data-enter><img src="images/echo/before-after.webp" width="2091" height="1386" loading="lazy" alt="Before: the old ECHO website. After: the new homepage and Reports &amp; Research page"></div>
+          </div>
+          <div>
+            <p class="label" data-enter>FINAL SOLUTION</p>
+            <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> A site built around who’s visiting</h2>
+            <!-- The three recordings. script.js (section 12) adds the buttons. -->
+            <div class="tabs busy" data-enter>
+              <div class="tabs-list" role="tablist" aria-label="Who the site is for">
+                <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">Homepage</button>
+                <button type="button" role="tab" id="tab-providers" aria-controls="panel-providers" aria-selected="false">Service Providers</button>
+                <button type="button" role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="false">Policymakers</button>
+              </div>
+              <div role="tabpanel" id="panel-home" aria-labelledby="tab-home">
+                <div class="player recording" style="--shape: 1600/980"><video controls muted loop playsinline preload="none" poster="images/echo/video-home.webp" src="videos/echo-home.mp4" aria-label="Recording: The new homepage, scrolling from the welcome message down to the footer"></video></div>
+                <p class="body">Impact stats and active initiatives build instant credibility, while persona cards sort visitors right from the first scroll.</p>
+              </div>
+              <div role="tabpanel" id="panel-providers" aria-labelledby="tab-providers" hidden>
+                <div class="player recording" style="--shape: 1600/980"><video controls muted loop playsinline preload="none" poster="images/echo/video-providers.webp" src="videos/echo-providers.mp4" aria-label="Recording: The Partners &amp; Providers landing page and the pages it leads to"></video></div>
+                <p class="body">Rewritten in plain language to mirror what staff actually search for — and expanded to fill the resource gaps the old site hid.</p>
+              </div>
+              <div role="tabpanel" id="panel-policy" aria-labelledby="tab-policy" hidden>
+                <div class="player recording" style="--shape: 1600/980"><video controls muted loop playsinline preload="none" poster="images/echo/video-policymakers.webp" src="videos/echo-policymakers.mp4" aria-label="Recording: The Data &amp; Research landing page, with the dashboard button at the top"></video></div>
+                <p class="body">Color-coded cards keep dense reports scannable, with the homelessness dashboard elevated from a buried tab.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="label" data-enter>FINAL SOLUTION</p>
+            <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> One design system that scales</h2>
+            <p class="body" data-enter>All pages are unified under one clean, cohesive design system — adaptable and accommodating of dense information.</p>
+            <div class="system pan busy" data-enter>
+              <div class="pan-view map" tabindex="0" role="group" aria-label="The design system (drag to look around, + and - to zoom)" data-cursor="DRAG ME!"><img src="images/echo/design-system-full.webp" width="2600" height="2491" loading="lazy" draggable="false" alt="The whole design system: navigation and footer, icons, PDF cards, sections and dropdowns, buttons and cards, with notes on when to use each"></div>
+              <svg class="dash" aria-hidden="true"><rect rx="15"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ REFLECTION ============ -->
+        <section id="reflection">
+          <p class="label" data-enter>REFLECTION</p>
+          <h2 data-enter>What I learned working under real constraints</h2>
+          <div class="facts close">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-chat.svg" alt=""><h3>Explaining my designs to a non-technical stakeholder.</h3></div>
+              <p>Instead of pitching aesthetics, I anchored every iteration in testing numbers and plain language.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-clipboard.svg" alt=""><h3>Scoping with real stakes.</h3></div>
+              <p>Writing a PRD early on made it way easier to defend what was in scope versus what had to wait.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/echo/icon-person-check.svg" alt=""><h3>Leveraging user testing to solidify my design decisions.</h3></div>
+              <p>Watching real users struggle on UserTesting eliminated making assumptions about user behavior.</p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER: the next project ============ -->
+  <footer class="footer footer-next">
+    <div class="footer-inner">
+      <img class="next-logo" data-enter src="images/echo/treereq-logo.webp" width="224" height="224" alt="">
+      <div class="next-text" data-enter>
+        <p class="label">NEXT UP</p>
+        <h2><span class="symbol" aria-hidden="true">✦</span> TreeReq</h2>
+        <p class="body">Transforming complex prerequisites into an intuitive visual experience.</p>
+      </div>
+      <a class="explore" href="treereq.html" data-enter aria-label="Explore TreeReq">EXPLORE! <img src="images/echo/arrow-out.svg" alt=""></a>
+    </div>
+  </footer>
+
+  <div class="toast label" role="status"></div>
+  <div class="cursor" aria-hidden="true">
+    <img class="cursor-star" src="images/cursor.svg" alt="">
+    <img class="cursor-star-white" src="images/cursor-white.svg" alt="">
+    <span></span>
+  </div>
+
+  <script src="script.js" onerror="document.documentElement.className = ''; document.querySelector('.ghost')?.remove()"></script>
+</body>
+</html>

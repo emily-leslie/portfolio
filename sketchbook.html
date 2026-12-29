@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sketchbook — Emily Ayson</title>
+  <meta name="description" content="Graphics, logos, illustrations, sketches and paintings by Emily Ayson.">
+  <link rel="icon" href="images/star-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="start.js"></script>
+</head>
+<body>
+
+  <!-- ============ TOP NAVIGATION ============ -->
+  <nav class="nav crumbs" aria-label="Main">
+    <a class="nav-name" href="index.html"><img src="images/star-logo.svg" alt=""> EMILY AYSON</a>
+    <img class="chevron" src="images/chevron.svg" alt="">
+    <span aria-current="page">SKETCHBOOK</span>
+  </nav>
+
+  <main id="top" class="sketch-page">
+
+    <!-- ============ TITLE ============ -->
+    <header class="sketch-title">
+      <h1><span class="word" data-enter="word" data-wait="0">welcome</span> <span class="word" data-enter="word" data-wait="80">to</span> <span class="word" data-enter="word" data-wait="160">my</span> <span class="word" data-enter="word" data-wait="240"><span class="marker">sketchbook<img src="images/highlighter-sketchbook.svg" alt=""></span></span> <span class="word" data-enter="word" data-wait="340"><em>:-)</em></span></h1>
+      <p class="body" data-enter data-wait="420">A collection of all my design work — graphics, logos, illustrations, and artwork...</p>
+    </header>
+
+    <div class="sketch-body">
+      <!-- The list on the left (computers only). The orange bar follows as you scroll. -->
+      <nav class="contents label" aria-label="Sketchbook sections" data-enter data-wait="560">
+        <i class="contents-bar" aria-hidden="true"></i>
+        <a href="#student-affairs">STUDENT AFFAIRS (13)</a>
+        <a href="#visual-identities">VISUAL IDENTITIES (4)</a>
+        <a href="#plein-air">PLEIN AIR SKETCHES (9)</a>
+        <a href="#traditional">TRADITIONAL ARTWORK (10)</a>
+      </nav>
+
+      <!-- To add a picture: put the file in images/sketchbook, copy an <img> line and change
+           its name, --shape (width / height) and alt (a description for people who can't see it).
+           Each group has two columns; on phones the second goes under the first. -->
+      <div class="galleries">
+
+        <!-- ============ STUDENT AFFAIRS ============ -->
+        <section class="gallery" id="student-affairs">
+          <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> designer @ ucla student affairs media team</h2>
+          <p class="body" data-enter>Designing event graphics, illustrations, and logos for campus-wide creative efforts. 🧸</p>
+          <div class="columns">
+            <div>
+              <!-- The video. script.js (section 12) swaps "controls" for our own buttons. data-length = seconds. -->
+              <div class="player" data-enter style="--shape: 820/1468" data-length="26.97">
+                <video controls muted playsinline preload="none" poster="images/sketchbook/move-in.webp" src="videos/move-in.mp4" aria-label="Animation: roommates move into a UCLA dorm room, ending with the words welcome home, bruins!"></video>
+              </div>
+              <img data-enter style="--shape: 1182/665" src="images/sketchbook/royce-hall.webp" alt="Digital painting of a campus building seen through brick arches">
+              <img data-enter loading="lazy" style="--shape: 875/898" src="images/sketchbook/bears.webp" alt="Digital painting of two bears by a campfire under trees strung with lights">
+              <img class="plain" data-enter loading="lazy" style="--shape: 2968/1404" src="images/sketchbook/nynb.webp" data-large="images/sketchbook/large/nynb.webp" alt="New Year, New Bruin logo">
+              <!-- Carousels: add or remove <img> lines freely, the dots and arrows follow. The first picture
+                   uses src, the rest use data-src so they only load when someone gets here. -->
+              <div class="carousel small" data-enter role="group" aria-roledescription="carousel" aria-label="Rainy weather carousel">
+                <div class="slides">
+                  <img src="images/sketchbook/rainy-1.webp" alt="It’s rainy weather, Bruins! A doodled bear beside a bouquet of white roses">
+                  <img data-src="images/sketchbook/rainy-2.webp" alt="Make sure you have a rain jacket: a person in a red raincoat walks a white dog">
+                  <img data-src="images/sketchbook/rainy-3.webp" alt="Don’t forget your umbrella! Two people with doodled bear ears on their umbrellas">
+                  <img data-src="images/sketchbook/rainy-4.webp" alt="So many puddles! A doodled bear with a blue umbrella on a wet campus path">
+                  <img data-src="images/sketchbook/rainy-5.webp" alt="Stay dry! A person walking away under a green umbrella">
+                </div>
+              </div>
+              <img class="plain" data-enter loading="lazy" style="--shape: 3502/2154" src="images/sketchbook/whats-cooking.webp" data-large="images/sketchbook/large/whats-cooking.webp" alt="What’s Cooking logo in cut-paper letters">
+            </div>
+            <div>
+              <img data-enter style="--shape: 2360/1640" src="images/sketchbook/winter-26.webp" data-large="images/sketchbook/large/winter-26.webp" alt="Digital painting of a squirrel next to a tipped-over scooter">
+              <img data-enter style="--shape: 465/661.11" src="images/sketchbook/spring-26.webp" data-large="images/sketchbook/large/spring-26.webp" alt="UCLA spring 2026 calendar cover with two bears by a waterfall">
+              <img data-enter loading="lazy" style="--shape: 465/233.13" src="images/sketchbook/youtube-banner.webp" data-large="images/sketchbook/large/youtube-banner.webp" alt="UCLA Student Life banner with photos, bears and doodles">
+              <img class="plain" data-enter loading="lazy" style="--shape: 301/272" src="images/sketchbook/pocket-oop.webp" alt="Pocket OOP lettering made to look like embroidered patches">
+              <img data-enter loading="lazy" style="--shape: 465/233.13" src="images/sketchbook/fall-26.webp" data-large="images/sketchbook/large/fall-26.webp" alt="Digital painting of a pink sunset with bear-shaped clouds over campus">
+              <img class="plain bear" data-enter loading="lazy" style="--shape: 1/1" src="images/sketchbook/career-fair.webp" data-large="images/sketchbook/large/career-fair.webp" alt="Bear in overalls and a scarf holding a Career Fair flag">
+              <div class="carousel small" data-enter role="group" aria-roledescription="carousel" aria-label="EAF recap carousel">
+                <div class="slides">
+                  <img src="images/sketchbook/eaf-1.webp" alt="EAF recap in painted letters over a large crowd">
+                  <img data-src="images/sketchbook/eaf-2.webp" alt="Look how many clubs! Students smiling at a club table">
+                  <img data-src="images/sketchbook/eaf-3.webp" alt="Students at a display board, and a student posing with two people in animal costumes">
+                  <img data-src="images/sketchbook/eaf-4.webp" alt="So many ways to get involved! A dancer spinning a red and white skirt">
+                  <img data-src="images/sketchbook/eaf-5.webp" alt="A little bit of everything! Students posing at club tables">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VISUAL IDENTITIES ============ -->
+        <section class="gallery" id="visual-identities">
+          <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> visual identities</h2>
+          <p class="body" data-enter>Bringing life to my projects. 👩‍🎨</p>
+          <div class="columns">
+            <div>
+              <img class="plain" data-enter loading="lazy" style="--shape: 2048/1146" src="images/sketchbook/bruin-bites.webp" data-large="images/sketchbook/large/bruin-bites.webp" alt="Bruin Bites branding: logos, colors and bear mascots">
+              <div class="carousel framed" data-enter style="--shape: 4/3" role="group" aria-roledescription="carousel" aria-label="Terra &amp; Cotta branding carousel">
+                <div class="slides">
+                  <img loading="lazy" src="images/sketchbook/terra-1.webp" alt="Terra &amp; Cotta brand ideation cover">
+                  <img data-src="images/sketchbook/terra-2.webp" alt="Section 1: brand conceptualization">
+                  <img data-src="images/sketchbook/terra-3.webp" alt="Pinterest moodboard">
+                  <img data-src="images/sketchbook/terra-4.webp" alt="Sketches in Procreate">
+                  <img data-src="images/sketchbook/terra-5.webp" alt="First logo ideas, part 1">
+                  <img data-src="images/sketchbook/terra-6.webp" alt="First logo ideas, part 2">
+                  <img data-src="images/sketchbook/terra-7.webp" alt="Choosing a font">
+                  <img data-src="images/sketchbook/terra-8.webp" alt="Section 2: finalized branding">
+                  <img data-src="images/sketchbook/terra-9.webp" alt="The parts of the logo">
+                  <img data-src="images/sketchbook/terra-10.webp" alt="Logo variations, part 1">
+                  <img data-src="images/sketchbook/terra-11.webp" alt="Logo variations, part 2">
+                  <img data-src="images/sketchbook/terra-12.webp" alt="Brand colors">
+                  <img data-src="images/sketchbook/terra-13.webp" alt="Typography">
+                  <img data-src="images/sketchbook/terra-14.webp" alt="Section 3: stamp design">
+                  <img data-src="images/sketchbook/terra-15.webp" alt="Stamp ideas drawn in Procreate">
+                  <img data-src="images/sketchbook/terra-16.webp" alt="Finishing the stamp in Adobe Illustrator">
+                  <img data-src="images/sketchbook/terra-17.webp" alt="The finished stamp">
+                  <img data-src="images/sketchbook/terra-18.webp" alt="Closing slide: the logo on orange">
+                </div>
+              </div>
+            </div>
+            <div>
+              <img class="plain" data-enter loading="lazy" style="--shape: 2048/1955" src="images/sketchbook/elysee.webp" data-large="images/sketchbook/large/elysee.webp" alt="Elysee bakery cafe brand guidelines">
+              <img class="plain" data-enter loading="lazy" style="--shape: 1761/818" src="images/sketchbook/treereq.webp" data-large="images/sketchbook/large/treereq.webp" alt="TreeReq style guide with logos, colors and a mountain illustration">
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PLEIN AIR SKETCHES ============ -->
+        <section class="gallery" id="plein-air">
+          <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> plein air sketches</h2>
+          <p class="body" data-enter>Capturing my surroundings with my sketchbook! ✍️</p>
+          <div class="columns">
+            <div>
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/sketch-interior.webp" alt="Blue ink sketch of a grand interior">
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/sketch-campus.webp" alt="Ink sketch of a campus building">
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/sketch-cabin-blue-yellow.webp" alt="Blue and yellow sketch of an airplane cabin">
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/sketch-cabin-red.webp" alt="Red ink sketch of an airplane cabin">
+            </div>
+            <div>
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/sketch-curved.webp" alt="Ink sketch of a curved interior">
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/sketch-cabin-blue.webp" alt="Blue ink sketch of an airplane cabin">
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/sketch-seating.webp" alt="Ink sketch of a seating area">
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/sketch-cabin-black.webp" data-large="images/sketchbook/large/sketch-cabin-black.webp" alt="Black ink sketch of an airplane cabin">
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/sketch-cabin-purple.webp" alt="Purple ink sketch of an airplane cabin">
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ TRADITIONAL ARTWORK ============ -->
+        <section class="gallery" id="traditional">
+          <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> traditional artwork</h2>
+          <p class="body" data-enter>Personal artwork in various traditional mediums (mostly gouache)! 🎨</p>
+          <div class="columns">
+            <div>
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/race-car.webp" alt="Pencil drawing of a race car">
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/apple.webp" alt="Gouache painting of an apple beside paint tubes">
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/mountain.webp" alt="Small painting of a mountain landscape in a sketchbook">
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/tree-frog.webp" alt="Painting of a red-eyed tree frog">
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/pink-flowers.webp" alt="Painting of pink flowers">
+            </div>
+            <div>
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/lighthouse.webp" alt="Painting of a lighthouse at dusk">
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/chess.webp" alt="Pen drawing of a hand moving a chess piece">
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/arches.webp" alt="Painting of sunlit arches">
+              <img data-enter loading="lazy" style="--shape: 465/348" src="images/sketchbook/porsche.webp" alt="Painting of a white Porsche 911">
+              <img data-enter loading="lazy" style="--shape: 3/4" src="images/sketchbook/race-track.webp" alt="Painting of a race car on a track in Texas">
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer footer-short after-sketch">
+    <div class="footer-inner">
+      <div class="footer-message">
+        <h2 data-enter>i’m <span class="marker">thrilled<img src="images/highlighter-thrilled.svg" alt=""></span> that you’re here! <em>:^)</em></h2>
+        <p class="body" data-enter>Feel free to reach out — let’s make something cool together!</p>
+        <div class="social" data-enter>
+          <a href="https://www.linkedin.com/in/emily-ayson/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><picture><source media="(max-width: 1239px)" srcset="images/linkedin-44.svg"><img src="images/linkedin.svg" alt=""></picture></a>
+          <a href="mailto:emiayson007@gmail.com" aria-label="Email"><picture><source media="(max-width: 1239px)" srcset="images/email-44.svg"><img src="images/email.svg" alt=""></picture></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visitors' stickers get added here by script.js -->
+    <div class="pile" data-enter="pile" aria-hidden="true"></div>
+  </footer>
+
+  <div class="toast label" role="status"></div>
+  <div class="cursor" aria-hidden="true">
+    <img class="cursor-star" src="images/cursor.svg" alt="">
+    <img class="cursor-star-white" src="images/cursor-white.svg" alt="">
+    <span></span>
+  </div>
+
+  <script src="script.js" onerror="document.documentElement.className = ''; document.querySelector('.ghost')?.remove()"></script>
+</body>
+</html>

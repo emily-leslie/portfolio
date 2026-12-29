@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flux — Emily Ayson</title>
+  <meta name="description" content="Case study: a smartwatch app that trains the brain’s sense of time through haptic feedback, by Emily Ayson.">
+  <link rel="icon" href="images/star-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="start.js"></script>
+</head>
+<body>
+
+  <!-- ============ TOP NAVIGATION ============ -->
+  <nav class="nav crumbs" aria-label="Main">
+    <a class="nav-name" href="index.html"><img src="images/star-logo.svg" alt=""> EMILY AYSON</a>
+    <img class="chevron" src="images/chevron.svg" alt="">
+    <span aria-current="page">FLUX</span>
+  </nav>
+
+  <main id="top" class="case">
+
+    <!-- ============ INTRO ============ -->
+    <header class="case-intro">
+      <h1 data-enter data-wait="0"><span class="symbol" aria-hidden="true">✦</span> Training the brain’s sense of time with AI-assisted design</h1>
+      <p class="body not-mobile" data-enter data-wait="120">For FigBuild 2026, I teamed up with another product designer to build Flux, a smartwatch interface that utilizes haptic feedback to improve users’ perception of time. In 72 hours, we ideated from concept to pitch and built an interactive demo with Figma Make.</p>
+      <div class="case-facts" data-enter data-wait="240">
+        <div><h2 class="label">ROLE</h2><p>Product designer</p></div>
+        <div><h2 class="label">TOOLS</h2><p>Figma</p><p>Figma Make</p><p>Adobe Illustrator</p></div>
+        <div><h2 class="label">TIMELINE</h2><p>3-day sprint</p></div>
+        <div><h2 class="label">TEAM</h2><p>2 product designers</p></div>
+      </div>
+      <img class="case-hero busy" data-enter data-wait="360" src="images/flux/hero.webp" width="2440" height="846" alt="The Flux logo between smartwatches: “Time, made tangible.”">
+    </header>
+
+    <div class="case-body">
+      <!-- The list on the left (computers only). The orange bar follows as you scroll. -->
+      <nav class="contents label" aria-label="Case study sections" data-enter>
+        <i class="contents-bar" aria-hidden="true"></i>
+        <a href="#background">BACKGROUND</a>
+        <a href="#research">RESEARCH</a>
+        <a href="#prototyping">AI PROTOTYPING</a>
+        <a href="#solution">FINAL SOLUTION</a>
+        <a href="#reflection">REFLECTION</a>
+      </nav>
+
+      <article class="case-article">
+
+        <!-- ============ SNEAK PEEK ============ -->
+        <section>
+          <p class="label" data-enter>SNEAK PEEK</p>
+          <h2 data-enter>At a glance: training the brain’s sense of time through haptic feedback</h2>
+          <div class="peeks peeks-flux">
+            <div class="peek peek-sprint busy" data-enter>
+              <img src="images/flux/screens.webp" width="769" height="763" loading="lazy" alt="Three watch screens: a correct guess on the dial, haptic settings, and previous statistics">
+              <div class="peek-text">
+                <h3>72 hours, 0<span class="arrow">→</span>1 interactive demo</h3>
+                <p>Designed 5 high-fidelity watch screens, a pitch deck, and pitch video in a 3-day sprint.</p>
+              </div>
+            </div>
+            <div class="peek peek-senses busy" data-enter>
+              <div class="peek-pieces"><div>
+                <img class="stop" src="images/flux/piece-stop.webp" width="870" height="824" loading="lazy" alt="Pop-up: Disable Flux? Stay in the flow to sharpen your sense of time.">
+                <img class="guess" src="images/flux/piece-guess.webp" width="430" height="251" loading="lazy" alt="Your guess: 20 min. Actual time: 15 min.">
+                <img class="tabs-pill" src="images/flux/piece-tabs.webp" width="343" height="78" loading="lazy" alt="">
+                <img class="focus" src="images/flux/piece-focus.webp" width="458" height="178" loading="lazy" alt="Stay focused until the next buzz.">
+              </div></div>
+              <div class="peek-text">
+                <h3>Backed by sensory research</h3>
+                <p>Grounded in neuroscience showing time perception is malleable and trainable through wrist haptics.</p>
+              </div>
+            </div>
+            <div class="peek peek-wide peek-dial busy" data-enter>
+              <picture class="peek-pic"><source media="(max-width: 699px)" srcset="images/flux/watch-phone.webp" width="770" height="704"><img src="images/flux/watch.webp" width="1110" height="580" loading="lazy" alt="A smartwatch showing today’s statistics"></picture>
+              <div class="peek-text">
+                <h3>Sketch first, Figma Make second</h3>
+                <p>Used AI to prototype a complex spinning dial — after learning early prompts failed without clear direction.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BACKGROUND ============ -->
+        <section id="background">
+          <p class="label" data-enter>BACKGROUND</p>
+          <h2 data-enter>A 72-hour speculative design sprint</h2>
+          <p class="body" data-enter>FigBuild 2026 is Figma’s second annual global designathon for college students.</p>
+          <p class="body apart" data-enter>Working in a team of two over one weekend, we had to design, prototype in Figma Make, and pitch a future-forward wellness tool from scratch.</p>
+          <div class="problem quote" data-enter="problem">
+            <i class="problem-bar" aria-hidden="true"></i>
+            <div class="problem-text"><div>
+              <p class="label">THE PROMPT</p>
+              <p class="problem-words">“Identify something intangible, invisible, or previously unmeasurable about the human sensory experience — and design a speculative tool to track and influence it in support of a wellness goal.”</p>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- ============ RESEARCH ============ -->
+        <section id="research">
+          <p class="label" data-enter>RESEARCH</p>
+          <h2 data-enter>Our angle: chronoception, or the brain’s internal sense of time</h2>
+          <p class="body" data-enter>Before designing anything, we needed to determine whether the concept was actually plausible.</p>
+          <p class="body apart" data-enter>We synthesized neuroscience research around time perception, sensory substitution, and haptics to understand whether people could learn to develop a stronger internal sense of time through touch.</p>
+          <div class="facts three">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/flux/icon-clock.svg" alt=""><h3>Time is malleable</h3></div>
+              <p>Our internal clock isn’t fixed — attention and bodily cues constantly recalibrate it.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/flux/icon-cloud.svg" alt=""><h3>The brain adapts</h3></div>
+              <p>Sensory substitution proves we can learn new cues, like interpreting vibration as data.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/flux/icon-pulse.svg" alt=""><h3>The wrist feels timing</h3></div>
+              <p>Haptic pulses let users distinguish precise intervals without looking at a screen.</p>
+            </div>
+          </div>
+          <div class="sources" data-enter>
+            <p>Kondo et al. (2024). Malleability and Fluidity of Time Perception. Scientific Reports.</p>
+            <p>Eagleman, D. M. (2008). Human time perception and its illusions. Current Opinion in Neurobiology, 18(2), 131–136.</p>
+            <p>Eagleman, D. M., Tse, P. U., Buonomano, D., Janssen, P., Nobre, A. C., &amp; Holcombe, A. O. (2005). Time and the Brain: How Subjective Time Relates to Neural Time. Journal of Neuroscience.</p>
+            <p>Eagleman, D. M., &amp; Perrotta, M. V. (2023). The future of sensory substitution, addition, and expansion via haptic devices. Frontiers in Human Neuroscience.</p>
+            <p>Perrotta, M. V., Asgeirsdottir, T., &amp; Eagleman, D. M. (2021). Deciphering sounds through patterns of vibration on the skin. Neuroscience, 458, 77–86.</p>
+          </div>
+        </section>
+
+        <!-- ============ PROBLEM SPACE ============ -->
+        <section class="problem" data-enter="problem" aria-label="Problem space">
+          <i class="problem-bar" aria-hidden="true"></i>
+          <div class="problem-text"><div>
+            <p class="label">✦ PROBLEM SPACE</p>
+            <p class="problem-words">How might we strengthen one’s sense and perception of time — chronoception — through haptic pulses?</p>
+          </div></div>
+        </section>
+
+        <!-- ============ AI PROTOTYPING ============ -->
+        <section id="prototyping">
+          <p class="label" data-enter>AI PROTOTYPING</p>
+          <h2 data-enter>Directing Figma Make instead of letting it design</h2>
+          <p class="body" data-enter>With 72 hours on the clock, I used Figma Make to turn our spinning dial into a functional prototype — something far too slow to build manually.</p>
+          <p class="body apart" data-enter>Early on, prompting before the interaction was mapped produced inconsistent results that missed what I had in mind.</p>
+          <div class="facts two">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/flux/icon-flag.svg" alt=""><h3>Where AI fell short...</h3></div>
+              <p>Vague prompts before wireframing led to broken dial behavior and messy layouts.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/flux/icon-star.svg" alt=""><h3>...and how I adapted</h3></div>
+              <p>I sketched the mechanics first, then prompted with clear specs in small, focused passes.</p>
+            </div>
+          </div>
+          <p class="body after" data-enter>Going back to paper helped me lock in a more exact, concrete idea — a 6-hour dial (1 rotation = 1 hour), plus the stats and settings views.</p>
+          <div class="panel busy" data-enter>
+            <div class="pair sketches">
+              <img class="plate" src="images/flux/sketch-dial.webp" width="935" height="781" loading="lazy" alt="Dial sketches next to Apple Watch activity rings, with notes on how the dial spins">
+              <img class="plate" src="images/flux/sketch-stats.webp" width="715" height="937" loading="lazy" alt="Statistics and settings sketches next to watch widgets">
+            </div>
+            <p class="body caption">Sketch explorations for the dial, statistics, and settings pages.</p>
+          </div>
+          <p class="body after" data-enter>Another consideration we made centered around the tiny watch face, where time drift has to be read instantly. High-contrast blue and gold made over- and under-estimates easy to scan against dark mode.</p>
+          <div class="panel busy" data-enter>
+            <div class="dials" aria-label="Eight dial variations, next to the final design">
+              <div>
+                <h3 class="label">DIAL VARIATIONS</h3>
+                <div class="dials-all" role="img" aria-label="Eight versions of the dial, in purple, blue and gold">
+                  <img src="images/flux/dial-1.webp" width="292" height="350" loading="lazy" alt="">
+                  <img src="images/flux/dial-2.webp" width="292" height="350" loading="lazy" alt="">
+                  <img src="images/flux/dial-3.webp" width="292" height="350" loading="lazy" alt="">
+                  <img src="images/flux/dial-4.webp" width="292" height="350" loading="lazy" alt="">
+                  <img src="images/flux/dial-5.webp" width="292" height="350" loading="lazy" alt="">
+                  <img src="images/flux/dial-6.webp" width="292" height="350" loading="lazy" alt="">
+                  <img src="images/flux/dial-7.webp" width="292" height="350" loading="lazy" alt="">
+                  <img src="images/flux/dial-8.webp" width="292" height="350" loading="lazy" alt="">
+                </div>
+              </div>
+              <svg class="dials-arrow" viewBox="0 0 43 43" aria-hidden="true"><path d="M8.5 21.5H34.5M25.5 12.5L34.5 21.5L25.5 30.5"/></svg>
+              <div class="final">
+                <h3 class="label">FINAL DESIGN</h3>
+                <div class="dials-final" role="img" aria-label="The final dial: blue, with gold for under and over">
+                  <img src="images/flux/dial-9.webp" width="292" height="350" loading="lazy" alt="">
+                  <img src="images/flux/dial-10.webp" width="292" height="350" loading="lazy" alt="">
+                  <svg class="dash" aria-hidden="true"><rect rx="10"/></svg>
+                </div>
+              </div>
+            </div>
+            <p class="body caption">Initial dial versions alongside the finalized design.</p>
+          </div>
+          <p class="body after" data-enter>With the sketches and palette set, I gave Figma Make the exact specs and refined the prototype in small passes, fixing arc alignment and states across 14 versions.</p>
+          <div class="panel busy" data-enter>
+            <div class="history">
+              <img class="plate" src="images/flux/prompt.webp" width="637" height="1157" loading="lazy" alt="The first Figma Make prompt, with ten attached watch screens">
+              <div class="player recording" style="--shape: 596/888"><video controls muted loop playsinline preload="none" poster="images/flux/video-versions.webp" src="videos/flux-versions.mp4" aria-label="Recording: scrolling through the 14 versions in Figma Make"></video></div>
+            </div>
+            <p class="body caption">Figma Make original prompt and version history.</p>
+          </div>
+        </section>
+
+        <!-- ============ FINAL SOLUTION ============ -->
+        <section id="solution" class="solution snug">
+          <svg class="dash" aria-hidden="true"><rect rx="15"/></svg>
+          <div class="feature">
+            <div>
+              <p class="label" data-enter>FINAL SOLUTION</p>
+              <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> Flux: Time, made tangible</h2>
+              <ol class="body" data-enter>
+                <li><b>Feel the pulse</b> · Randomized wrist haptics anchor your attention without pulling you into a screen.</li>
+                <li><b>Guess your drift</b> · Spin the dial to estimate elapsed time and instantly compare your guess against reality.</li>
+                <li><b>Track progress</b> · Review daily trends to build a sharper, more intuitive internal clock.</li>
+              </ol>
+            </div>
+            <div class="panel busy" data-enter><div class="player recording" style="--shape: 536/842"><video controls muted loop playsinline preload="none" poster="images/flux/video-prototype.webp" src="videos/flux-prototype.mp4" aria-label="Recording: The Flux watch app, from the welcome screens to the statistics to the spinning dial"></video></div></div>
+          </div>
+          <div class="feature flip">
+            <div>
+              <p class="label" data-enter>FINAL SOLUTION</p>
+              <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> From static designs to interactive prototype</h2>
+              <p class="body" data-enter>Using Figma Make, I turned our static watch screens into a working dial prototype — iterating on loop mechanics and arc alignment across small prompts to keep the interaction accurate and consistent.</p>
+            </div>
+            <div class="panel busy" data-enter><div class="player recording" style="--shape: 536/718"><video controls muted loop playsinline preload="none" poster="images/flux/video-make.webp" src="videos/flux-make.mp4" aria-label="Recording: The working Figma Make dial: spinning it to guess the time, then seeing if the guess was over or under"></video></div></div>
+          </div>
+        </section>
+
+        <!-- ============ REFLECTION ============ -->
+        <section id="reflection">
+          <p class="label" data-enter>REFLECTION</p>
+          <h2 data-enter>What I learned about AI-driven design</h2>
+          <div class="facts">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/flux/icon-clipboard.svg" alt=""><h3>Give AI a clear blueprint first</h3></div>
+              <p>Figma Make shone once I brought concrete sketches and frame specs — teaching me to use AI to accelerate execution, not make design decisions.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/flux/icon-pencil.svg" alt=""><h3>Iterate past the first output</h3></div>
+              <p>Breaking the dial into smaller promptable pieces and reviewing every version turned rough AI drafts into a reliable, testable interaction.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/flux/icon-person-check.svg" alt=""><h3>Test whether perception actually improves</h3></div>
+              <p>With more time, I’d run usability tests on dial clarity and track whether repeated sessions measurably shrink users’ time drift.</p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER: the next project ============ -->
+  <footer class="footer footer-next">
+    <div class="footer-inner">
+      <img class="next-logo" data-enter src="images/flux/echo-logo.webp" width="224" height="224" alt="">
+      <div class="next-text" data-enter>
+        <p class="label">NEXT UP</p>
+        <h2><span class="symbol" aria-hidden="true">✦</span> Ending Community Homelessness Coalition (ECHO)</h2>
+        <p class="body">A website redesign that makes homelessness resources easier to find.</p>
+      </div>
+      <a class="explore" href="echo.html" data-enter aria-label="Explore Ending Community Homelessness Coalition (ECHO)">EXPLORE! <img src="images/echo/arrow-out.svg" alt=""></a>
+    </div>
+  </footer>
+
+  <div class="toast label" role="status"></div>
+  <div class="cursor" aria-hidden="true">
+    <img class="cursor-star" src="images/cursor.svg" alt="">
+    <img class="cursor-star-white" src="images/cursor-white.svg" alt="">
+    <span></span>
+  </div>
+
+  <script src="script.js" onerror="document.documentElement.className = ''; document.querySelector('.ghost')?.remove()"></script>
+</body>
+</html>

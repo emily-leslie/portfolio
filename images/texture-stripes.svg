@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Parallel diagonal lines" clip-path="url(#clip0_0_29)">
+<path id="Vector" d="M-32 32L0 0H1.22L-30.78 32H-32ZM-27 32L5 0H6.22L-25.78 32H-27ZM-22 32L10 0H11.22L-20.78 32H-22ZM-17 32L15 0H16.22L-15.78 32H-17ZM-12 32L20 0H21.22L-10.78 32H-12ZM-7 32L25 0H26.22L-5.78 32H-7ZM-2 32L30 0H31.22L-0.780001 32H-2ZM3 32L35 0H36.22L4.22 32H3ZM8 32L40 0H41.22L9.22 32H8ZM13 32L45 0H46.22L14.22 32H13ZM18 32L50 0H51.22L19.22 32H18ZM23 32L55 0H56.22L24.22 32H23ZM28 32L60 0H61.22L29.22 32H28ZM33 32L65 0H66.22L34.22 32H33Z" fill="#736960"/>
+</g>
+<defs>
+<clipPath id="clip0_0_29">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

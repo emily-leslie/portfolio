@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Me! — Emily Ayson</title>
+  <meta name="description" content="Hi, I’m Emily! I study Cognitive Science at UCLA and design digital products.">
+  <link rel="icon" href="images/star-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="start.js"></script>
+</head>
+<body>
+
+  <!-- ============ TOP NAVIGATION ============ -->
+  <nav class="nav crumbs" aria-label="Main">
+    <a class="nav-name" href="index.html"><img src="images/star-logo.svg" alt=""> EMILY AYSON</a>
+    <img class="chevron" src="images/chevron.svg" alt="">
+    <span aria-current="page">ME!</span>
+  </nav>
+
+  <main id="top" class="about-page">
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about">
+      <div class="about-title">
+        <h1><span class="word" data-enter="word" data-wait="0">hi,</span> <span class="word" data-enter="word" data-wait="90">i’m</span> <span class="word" data-enter="word" data-wait="180"><span class="marker">emily!<img src="images/highlighter-emily.svg" alt=""></span></span></h1>
+        <p class="label" data-enter data-wait="400">Sacramento, CA • Available Summer 2027 • Cognitive Science @ UCLA</p>
+      </div>
+      <div class="portrait" data-enter="photo" data-wait="260" data-cursor="NICE TO MEET YOU!"><img src="images/me-portrait.webp" alt="Emily smiling in a brick archway, wearing glasses and a gray blazer"></div>
+      <div class="about-text body">
+        <p data-enter>Right now, I'm at UCLA studying Cognitive Science (a mix of psychology + coding)!</p>
+        <p data-enter>I started off my product design journey with an obsession for drawing (I'm <i>still</i> obsessed with it) — which evolved into a passion for <i>graphic</i> design, and now, <i>product</i> design!</p>
+        <p data-enter>My second obsession is problem solving: I love using product design as a way to create digital solutions. I've worked on (too) many 0 to 1 projects, where I gained hands-on experience with design systems, user testing, and problem tinkering.</p>
+        <p data-enter>I'm open to anything and everything — don't hesitate to connect and chat. Let's make something cool together! <em>:-)</em></p>
+      </div>
+    </section>
+
+    <!-- ============ PHOTOS ============
+         Each photo has a comment that opens when you hover, tap or tab to it.
+         To change one, edit the words after <br>. -->
+    <section>
+      <h2 data-enter><img src="images/asterisk-green.svg" alt="">outside of the pixels...</h2>
+      <div class="photos">
+        <figure class="photo race" data-enter>
+          <span><img src="images/me-race-track.webp" alt="A Formula 1 car passing a grandstand under a Texas flag"></span>
+          <button class="comment" data-enter="pop" type="button" style="--pin: var(--orange)" aria-expanded="false">
+            <span class="comment-letter" aria-hidden="true">E</span>
+            <span class="comment-text"><span><b>Emily</b> <small>7mo ago</small><br>I love Formula 1 — I saw the F1 race in Austin!</span></span>
+          </button>
+        </figure>
+        <figure class="photo friends" data-enter>
+          <span><img src="images/me-friends.webp" alt="Emily and her twin making peace signs"></span>
+          <button class="comment" data-enter="pop" type="button" style="--pin: var(--green)" aria-expanded="false">
+            <span class="comment-letter" aria-hidden="true">E</span>
+            <span class="comment-text"><span><b>Emily</b> <small>4mo ago</small><br>I have an identical twin!</span></span>
+          </button>
+        </figure>
+        <figure class="photo cats" data-enter>
+          <span><img src="images/me-cats.webp" alt="Two orange cats looking up at the camera"></span>
+          <button class="comment" data-enter="pop" type="button" style="--pin: var(--blue)" aria-expanded="false">
+            <span class="comment-letter" aria-hidden="true">E</span>
+            <span class="comment-text"><span><b>Emily</b> <small>3d ago</small><br>I have two cats<span class="not-mobile"> — Toast &amp; Croissant</span>!</span></span>
+          </button>
+        </figure>
+        <figure class="photo sketchbook" data-enter>
+          <span><img src="images/me-sketchbook.webp" alt="A hand holding an open sketchbook with an ink drawing of a campus building"></span>
+          <button class="comment" data-enter="pop" type="button" style="--pin: var(--ink-light)" aria-expanded="false">
+            <span class="comment-letter" aria-hidden="true">E</span>
+            <span class="comment-text"><span><b>Emily</b> <small>2wk ago</small><br>I love sketching my surroundings!</span></span>
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ COMMUNITIES ============ -->
+    <section>
+      <h2 data-enter><img src="images/asterisk-blue.svg" alt="">my communities!</h2>
+      <div class="clubs">
+        <article class="club one" data-enter>
+          <div class="club-title">
+            <img class="club-logo" src="images/logo-la-hacks.webp" alt="">
+            <h3>LA Hacks</h3>
+            <a href="https://www.lahacks.com/" target="_blank" rel="noopener" aria-label="Visit LA Hacks (opens in a new tab)"><picture><source media="(max-width: 1239px)" srcset="images/share-44.svg"><img src="images/share.svg" alt=""></picture></a>
+          </div>
+          <p>Designing the hacker experience for SoCal's largest hackathon. 🧩</p>
+          <img class="club-photo" src="images/club-la-hacks.webp" alt="The LA Hacks team in matching blue shirts">
+        </article>
+        <article class="club two" data-enter>
+          <div class="club-title">
+            <img class="club-logo" src="images/logo-student-affairs.webp" alt="">
+            <h3>UCLA Student Affairs</h3>
+            <a href="https://www.instagram.com/uclahousing/?hl=en" target="_blank" rel="noopener" aria-label="Visit UCLA Student Affairs (opens in a new tab)"><picture><source media="(max-width: 1239px)" srcset="images/share-44.svg"><img src="images/share.svg" alt=""></picture></a>
+          </div>
+          <p>Designing for campus life through illustrations, identities and campaigns. 🎨</p>
+          <img class="club-photo" src="images/club-student-affairs.webp" alt="The UCLA Student Affairs media team posing outdoors">
+        </article>
+        <article class="club three" data-enter>
+          <div class="club-title">
+            <img class="club-logo" src="images/logo-innovative-design.webp" alt="">
+            <h3>Innovative Design @ UCLA</h3>
+            <a href="https://innodatucla.com/" target="_blank" rel="noopener" aria-label="Visit Innovative Design @ UCLA (opens in a new tab)"><picture><source media="(max-width: 1239px)" srcset="images/share-44.svg"><img src="images/share.svg" alt=""></picture></a>
+          </div>
+          <p>Bringing impactful 0-to-1 design to the local community. 👩🏻‍💻</p>
+          <img class="club-photo" src="images/club-innovative-design.webp" alt="The Innovative Design club posing together indoors">
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer footer-short">
+    <div class="footer-inner">
+      <div class="footer-message">
+        <h2 data-enter>i’m <span class="marker">thrilled<img src="images/highlighter-thrilled.svg" alt=""></span> that you’re here! <em>:^)</em></h2>
+        <p class="body" data-enter>Feel free to reach out — let’s make something cool together!</p>
+        <div class="social" data-enter>
+          <a href="https://www.linkedin.com/in/emily-ayson/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><picture><source media="(max-width: 1239px)" srcset="images/linkedin-44.svg"><img src="images/linkedin.svg" alt=""></picture></a>
+          <a href="mailto:emiayson007@gmail.com" aria-label="Email"><picture><source media="(max-width: 1239px)" srcset="images/email-44.svg"><img src="images/email.svg" alt=""></picture></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visitors' stickers get added here by script.js -->
+    <div class="pile" data-enter="pile" aria-hidden="true"></div>
+  </footer>
+
+  <div class="toast label" role="status"></div>
+  <div class="cursor" aria-hidden="true">
+    <img class="cursor-star" src="images/cursor.svg" alt="">
+    <img class="cursor-star-white" src="images/cursor-white.svg" alt="">
+    <span></span>
+  </div>
+
+  <script src="script.js" onerror="document.documentElement.className = ''; document.querySelector('.ghost')?.remove()"></script>
+</body>
+</html>

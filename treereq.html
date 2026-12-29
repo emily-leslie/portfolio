@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TreeReq — Emily Ayson</title>
+  <meta name="description" content="Case study: a visual course-planning tool that turns complex prerequisites into a map, by Emily Ayson.">
+  <link rel="icon" href="images/star-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="start.js"></script>
+</head>
+<body>
+
+  <!-- ============ TOP NAVIGATION ============ -->
+  <nav class="nav crumbs" aria-label="Main">
+    <a class="nav-name" href="index.html"><img src="images/star-logo.svg" alt=""> EMILY AYSON</a>
+    <img class="chevron" src="images/chevron.svg" alt="">
+    <span aria-current="page">TREEREQ</span>
+  </nav>
+
+  <main id="top" class="case">
+
+    <!-- ============ INTRO ============ -->
+    <header class="case-intro">
+      <h1 data-enter data-wait="0"><span class="symbol" aria-hidden="true">✦</span> Transforming complex prerequisites into an intuitive visual experience.</h1>
+      <p class="body not-mobile" data-enter data-wait="120">In 8 weeks, I led the end-to-end product design for a visual course-planning tool, creating scalable systems, interactive course maps, and accessible experiences for UCLA students.</p>
+      <div class="case-facts" data-enter data-wait="240">
+        <div><h2 class="label">ROLE</h2><p>Product design lead</p></div>
+        <div><h2 class="label">TOOLS</h2><p>Figma</p><p>ChatGPT</p><p>Adobe Illustrator</p><p>Procreate</p></div>
+        <div><h2 class="label">TIMELINE</h2><p>April - June 2026</p><p class="light">(8 weeks)</p></div>
+        <div><h2 class="label">TEAM</h2><p>1 project manager</p><p>2 project leads</p><p>4 product designers</p><p>6 developers</p></div>
+      </div>
+      <img class="case-hero busy" data-enter data-wait="360" src="images/treereq/hero.webp" width="2440" height="846" alt="The TreeReq logo over a painted forest, surrounded by screens of the app">
+    </header>
+
+    <div class="case-body">
+      <!-- The list on the left (computers only). The orange bar follows as you scroll. -->
+      <nav class="contents label" aria-label="Case study sections" data-enter>
+        <i class="contents-bar" aria-hidden="true"></i>
+        <a href="#background">BACKGROUND</a>
+        <a href="#analysis">COMPETITIVE ANALYSIS</a>
+        <a href="#ideation">DESIGN IDEATION</a>
+        <a href="#exploration">EXPLORATION</a>
+        <a href="#challenge">CHALLENGE</a>
+        <a href="#testing">USER TESTING</a>
+        <a href="#solution">FINAL SOLUTION</a>
+        <a href="#reflection">REFLECTION</a>
+      </nav>
+
+      <article class="case-article">
+
+        <!-- ============ SNEAK PEEK ============ -->
+        <section>
+          <p class="label" data-enter>SNEAK PEEK</p>
+          <h2 data-enter>At a glance: turning UCLA’s degree audit into a visual map</h2>
+          <div class="peeks peeks-tree">
+            <div class="peek peek-survey busy" data-enter>
+              <img src="images/treereq/macbook.webp" width="810" height="562" loading="lazy" alt="A laptop showing the TreeReq home page">
+              <div class="peek-text">
+                <h3>30+ surveys <span class="arrow">→</span> clear problem</h3>
+                <p>87% of students juggled DARS, MyUCLA, advisors, and spreadsheets just to plan a quarter.</p>
+              </div>
+            </div>
+            <div class="peek peek-skill busy" data-enter>
+              <img src="images/treereq/tree.webp" width="873" height="639" loading="lazy" alt="Round category nodes with lines leading to courses: completed, in progress, planned, unfulfilled">
+              <div class="peek-text">
+                <h3>AI exploration, human judgement</h3>
+                <p>Used ChatGPT to break through a blank canvas, then partnered with Engineering devs to fix what AI missed.</p>
+              </div>
+            </div>
+            <div class="peek peek-wide peek-shipped busy" data-enter>
+              <div class="peek-text">
+                <h3>15 components, 6 responsive screens</h3>
+                <p>Shipped a color-coded prerequisite tree validated with 3 one-on-one usability tests.</p>
+              </div>
+              <picture class="peek-pic"><source media="(max-width: 699px)" srcset="images/treereq/macbook-tree-phone.webp" width="648" height="548"><img class="laptop" src="images/treereq/macbook-tree.webp" width="870" height="459" loading="lazy" alt="A laptop showing a prerequisite tree"></picture>
+              <img class="form" src="images/treereq/popup.webp" width="376" height="310" loading="lazy" alt="“Plant a new tree” pop-up">
+              <img class="closed" src="images/treereq/status-closed.webp" width="271" height="73" loading="lazy" alt="">
+              <img class="open" src="images/treereq/status-open.webp" width="271" height="360" loading="lazy" alt="Status menu: completed, in progress, planned, unfulfilled">
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BACKGROUND ============ -->
+        <section id="background">
+          <p class="label" data-enter>BACKGROUND</p>
+          <h2 data-enter>Why UCLA students dread course planning</h2>
+          <p class="body" data-enter>UCLA’s Degree Audit Reporting System (DARS) has everything students need — it’s just buried in walls of text and endless dropdowns.</p>
+          <div class="panel busy" data-enter>
+            <div class="player recording" style="--shape: 1824/800"><video controls muted loop playsinline preload="none" poster="images/treereq/video-dars.webp" src="videos/treereq-dars.mp4" aria-label="Recording: Scrolling through the long list of requirements in the current UCLA degree audit"></video></div>
+            <p class="body caption">Current UCLA DARS.</p>
+          </div>
+          <p class="body after" data-enter>After surveying 30+ students across majors and class years, the issue wasn’t missing info: it was that nothing felt connected.</p>
+          <div class="facts three">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-folder.svg" alt=""><h3>87%</h3></div>
+              <p>Juggle multiple tools (DARS, spreadsheets, advisors) to plan a degree.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-pencil.svg" alt=""><h3>50%</h3></div>
+              <p>Say existing tools lack personalization for their goals.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-face.svg" alt=""><h3>67%</h3></div>
+              <p>Feel moderate-to-high stress planning courses and graduation.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ COMPETITIVE ANALYSIS ============ -->
+        <section id="analysis">
+          <p class="label" data-enter>COMPETITIVE ANALYSIS</p>
+          <h2 data-enter>Looking beyond the DARS</h2>
+          <p class="body" data-enter>Existing tools solved pieces of the planning process, but no solution helps students clearly visualize prerequisite pathways and long-term academic progress.</p>
+          <p class="body apart" data-enter>This became TreeReq’s biggest opportunity.</p>
+          <table class="rivals busy" data-enter>
+            <thead class="label"><tr><th scope="col">TOOL</th><th scope="col">STRENGTH</th><th scope="col">LIMITATION</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span><img src="images/treereq/logo-dars.webp" width="166" height="28" alt="UCLA Degree Audit System" loading="lazy"></span></th><td data-label="STRENGTH">Official tracking</td><td data-label="LIMITATION">Text-heavy, no visuals</td></tr>
+              <tr><th scope="row"><span><img src="images/treereq/logo-stellic.webp" width="23" height="23" alt="" loading="lazy"> Stellic</span></th><td data-label="STRENGTH">Multi-year visual plans</td><td data-label="LIMITATION">Locked behind school access</td></tr>
+              <tr><th scope="row"><span><img src="images/treereq/logo-eab.webp" width="23" height="23" alt="" loading="lazy"> EAB Navigate</span></th><td data-label="STRENGTH">Advisor monitoring</td><td data-label="LIMITATION">Limited student planning</td></tr>
+              <tr><th scope="row"><span><img src="images/treereq/logo-coursicle.webp" width="104" height="30" alt="Coursicle" loading="lazy"></span></th><td data-label="STRENGTH">Easy scheduling</td><td data-label="LIMITATION">Short-term only</td></tr>
+              <tr><th scope="row"><span><img src="images/treereq/logo-sheets.webp" width="19" height="25" alt="" loading="lazy"> Google Sheets</span></th><td data-label="STRENGTH">Fully flexible</td><td data-label="LIMITATION">Manual, no official data</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ PROBLEM STATEMENT ============ -->
+        <section class="problem" data-enter="problem" aria-label="Problem statement">
+          <i class="problem-bar" aria-hidden="true"></i>
+          <div class="problem-text"><div>
+            <p class="label">✦ PROBLEM STATEMENT</p>
+            <p class="problem-words">How might we help UCLA students understand how courses connect through prerequisite pathways?</p>
+          </div></div>
+        </section>
+
+        <!-- ============ DESIGN IDEATION ============ -->
+        <section id="ideation">
+          <p class="label" data-enter>DESIGN IDEATION</p>
+          <h2 data-enter>From blank canvas to skill trees</h2>
+          <p class="body" data-enter>I sketched the concepts for the core workspace, drawing inspiration from AI-centric products by combining the familiar sidebar layout with an infinite canvas for more navigation freedom.</p>
+          <div class="panel busy" data-enter>
+            <img class="plate" src="images/treereq/ideation.webp" width="1560" height="992" loading="lazy" alt="Hand-drawn wireframes: a skill tree with a sidebar, a three-step pop-up, and a welcome page">
+            <p class="body caption">Interface ideation for the skill tree, home page, and a 3-step onboarding flow.</p>
+          </div>
+          <p class="body after" data-enter>The visual tree itself proved to be the most challenging design problem.</p>
+          <p class="body apart" data-enter>Early flowchart concepts got crowded fast and couldn’t scale across multi-course majors. So, I pivoted towards a gamified skill-tree layout with color-coded nodes linking courses together.</p>
+          <div class="versions">
+            <div class="panel sketched busy" data-enter>
+              <div class="round-head"><p class="label badge"><img src="images/treereq/cross.svg" width="24" height="24" alt=""> 1ST ROUND</p><p class="body">Dropdown heavy, hard to scale.</p></div>
+              <img class="plate" src="images/treereq/round-1.webp" width="828" height="605" loading="lazy" alt="Sketch: boxes full of dropdowns joined by lines">
+            </div>
+            <div class="panel sketched busy" data-enter>
+              <div class="round-head"><p class="label badge"><img src="images/treereq/check.svg" width="24" height="24" alt=""> 2ND ROUND</p><p class="body">Gamified approach with connecting nodes.</p></div>
+              <img class="plate" src="images/treereq/round-2.webp" width="828" height="576" loading="lazy" alt="Sketch: round nodes branching from pre-reqs to upper divs">
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ EXPLORATION ============ -->
+        <section id="exploration">
+          <p class="label" data-enter>EXPLORATION</p>
+          <h2 data-enter>Using AI to get unstuck</h2>
+          <p class="body" data-enter>Once I moved into high-fis, my initial concepts felt flat and hard to scan, which made it difficult for users to distinguish between course types and completion status.</p>
+          <!-- The dashed windows below are bigger than they look: drag or scroll them sideways. -->
+          <div class="panel busy" data-enter>
+            <div class="pan">
+              <div class="pan-view" tabindex="0" role="group" aria-label="Initial design (drag to look around, + and - to zoom)" data-cursor="DRAG ME!" style="--tall: 431px"><img src="images/treereq/initial-parts.webp" width="1050" height="973" loading="lazy" alt="First components: course bubbles, a status menu and a course card"><img src="images/treereq/initial-tree.webp" width="1500" height="957" loading="lazy" alt="First tree, with gray categories and pastel course bubbles"></div>
+              <svg class="dash" aria-hidden="true"><rect rx="15"/></svg>
+            </div>
+            <p class="body caption">Initial high-fi design.</p>
+          </div>
+          <p class="body after" data-enter>I prompted ChatGPT to explore alternate tree layouts and cleaner course UI, helping me break out of my first instinct quickly.</p>
+          <div class="panel busy" data-enter>
+            <div class="pair">
+              <img class="plate" src="images/treereq/gpt-1.webp" width="765" height="510" loading="lazy" alt="Four AI-generated layouts: branching tree, vertical tree, radial map, timeline">
+              <img class="plate" src="images/treereq/gpt-2.webp" width="765" height="510" loading="lazy" alt="Two AI-generated course pop-ups">
+            </div>
+            <p class="body caption">Generated tree layouts as a baseline to build off of.</p>
+          </div>
+          <div class="facts two">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-layout.svg" alt=""><h3>Where AI helped</h3></div>
+              <p>Generating fresh starting points — branching trees, radial maps, and cleaner info hierarchy inside pop-ups.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-pencil.svg" alt=""><h3>Where human judgement was needed</h3></div>
+              <p>It produced plausible layouts without understanding UCLA’s actual degree rules, unit caps, or prerequisite edge cases.</p>
+            </div>
+          </div>
+          <p class="body after" data-enter>I kept the clarity of ChatGPT’s card hierarchy and fluid connectors, then rebuilt the tree around real student needs — introducing a cohesive green palette, status icons, and custom nodes that scale across complex majors.</p>
+          <div class="panel busy" data-enter>
+            <div class="pan">
+              <div class="pan-view" tabindex="0" role="group" aria-label="Final components and tree (drag to look around, + and - to zoom)" data-cursor="DRAG ME!" style="--tall: 344px"><img src="images/treereq/final-parts.webp" width="1024" height="687" loading="lazy" alt="Final components: status menus, course pills and category circles"><img src="images/treereq/final-tree.webp" width="2048" height="901" loading="lazy" alt="The final Cognitive Science tree, from preparation courses to the capstone"></div>
+              <svg class="dash" aria-hidden="true"><rect rx="15"/></svg>
+            </div>
+            <p class="body caption">Finalized components and tree design.</p>
+          </div>
+        </section>
+
+        <!-- ============ CHALLENGE ============ -->
+        <section id="challenge">
+          <p class="label" data-enter>CHALLENGE</p>
+          <h2 data-enter>Designing for a system I didn’t know (yet)</h2>
+          <p class="body" data-enter>As a Cognitive Science major under the College of Letters &amp; Science, I wasn’t familiar with the engineering school’s technical breadth requirements.</p>
+          <p class="body apart" data-enter>Instead of making assumptions or asking AI to explain the requirements for me, I sat down with developers under the engineering school who had firsthand experience with the tech breadth system.</p>
+          <div class="panel busy" data-enter>
+            <img class="plate" src="images/treereq/breadth-sketch.webp" width="1560" height="360" loading="lazy" alt="Five quick sketches, clicking from “Tech breadth” to a list of majors to their courses">
+            <p class="body caption">Early sketch provided by project lead on how they imagined the tech breadth sequence.</p>
+          </div>
+          <p class="body after" data-enter>Together, we broke down complicated requirements into a clear, step-by-step selection flow.</p>
+          <div class="panel busy" data-enter>
+            <div class="pan">
+              <div class="pan-view" tabindex="0" role="group" aria-label="Tech breadth sequence (drag to look around, + and - to zoom)" data-cursor="DRAG ME!" style="--tall: 344px"><img class="taller" src="images/treereq/breadth.webp" width="2136" height="1156" loading="lazy" alt="The final flow with notes: pick a technical breadth, then its courses, then see a course’s details"></div>
+              <svg class="dash" aria-hidden="true"><rect rx="15"/></svg>
+            </div>
+            <p class="body caption">Finalized and annotated tech breadth sequence.</p>
+          </div>
+        </section>
+
+        <!-- ============ USER TESTING ============ -->
+        <section id="testing">
+          <p class="label" data-enter>USER TESTING</p>
+          <h2 data-enter>Did it actually work?</h2>
+          <p class="body" data-enter>To see if students could read the tree without someone explaining it, I ran 1-on-1 usability tests with 3 UCLA students across our core flows: onboarding, navigation, and prerequisite mapping.</p>
+          <div class="facts three">
+            <div class="fact test" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-plus.svg" alt=""><h3>Tree creation</h3><span class="label fact-score">3/3</span></div>
+              <h4 class="label">TASK</h4>
+              <p>Generate a degree tree from scratch.</p>
+              <h4 class="label">RESULT</h4>
+              <p>Every participant finished onboarding and built a personalized tree without guidance.</p>
+            </div>
+            <div class="fact test" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-person.svg" alt=""><h3>Profile &amp; navigation</h3><span class="label fact-score">3/3</span></div>
+              <h4 class="label">TASK</h4>
+              <p>Switch between pages and find account settings.</p>
+              <h4 class="label">RESULT</h4>
+              <p>Users naturally spotted multiple paths to create a tree, open their profile, and move across views.</p>
+            </div>
+            <div class="fact test" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-search.svg" alt=""><h3>Tree navigation</h3><span class="label fact-score">3/3</span></div>
+              <h4 class="label">TASK</h4>
+              <p>Locate a required course and trace what unlocks it.</p>
+              <h4 class="label">RESULT</h4>
+              <p>Every participant found target courses and read prerequisite pathways correctly on the first try.</p>
+            </div>
+          </div>
+          <h3 class="label after" data-enter>WHAT I’D TEST NEXT...</h3>
+          <p class="body" data-enter>Testing with 3 students validated the core concept, but wasn’t large enough to catch every edge case. Next, I’d run a wider round across different majors and add a lightweight first-time walkthrough so new users feel confident faster.</p>
+        </section>
+
+        <!-- ============ FINAL SOLUTION ============ -->
+        <section id="solution" class="solution">
+          <svg class="dash" aria-hidden="true"><rect rx="15"/></svg>
+          <div>
+            <p class="label" data-enter>FINAL SOLUTION</p>
+            <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> One visual map for your whole degree</h2>
+            <p class="body" data-enter>Students enter their major and goals, generate a personalized prerequisite tree, and track progress toward graduation in one place.</p>
+            <div class="busy player-spot" data-enter><div class="player recording" style="--shape: 1600/972"><video controls muted loop playsinline preload="none" poster="images/treereq/video-demo.webp" src="videos/treereq-demo.mp4" aria-label="Recording: TreeReq from signing in, to planting a new tree, to exploring courses"></video></div></div>
+          </div>
+          <div>
+            <p class="label" data-enter>FINAL SOLUTION</p>
+            <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> Design direction</h2>
+            <p class="body" data-enter>I incorporated greens and blues into TreeReq’s visual identity to connect with the tree and nature imagery the project embodied.</p>
+            <div class="panel busy" data-enter>
+              <div class="guide" aria-label="TreeReq style guide, next to the onboarding illustration">
+                <img src="images/treereq/styles.webp" width="700" height="750" loading="lazy" alt="TreeReq logos on white, dark green and lime, the Darker Grotesque Black typeface, and five brand colors">
+                <img src="images/treereq/illustration.webp" width="770" height="500" loading="lazy" alt="Painted mountains behind green pine trees">
+              </div>
+              <p class="body caption">Style guide and onboarding illustration.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ REFLECTION ============ -->
+        <section id="reflection">
+          <p class="label" data-enter>REFLECTION</p>
+          <h2 data-enter>What I learned, &amp; what I’d do next</h2>
+          <div class="facts">
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-people.svg" alt=""><h3>Keep teams aligned early</h3></div>
+              <p>A shared Google Doc for timelines, tasks, and updates kept 4 designers, marketers, and 6 developers moving in sync for our tight timeline, and cut down on last-minute guesswork.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-search-green.svg" alt=""><h3>Test broader, catch edge cases</h3></div>
+              <p>Three 1-on-1 tests validated the core tree, but a larger, ongoing group across different majors would surface prerequisite edge cases and sharpen navigation.</p>
+            </div>
+            <div class="fact" data-enter>
+              <div class="fact-title"><img src="images/treereq/icon-pin.svg" alt=""><h3>Use AI to explore, not decide</h3></div>
+              <p>ChatGPT helped me break past a blank canvas quickly, but it missed UCLA’s real degree complexity — teaching me to pair AI brainstorming with domain research and actual human design judgment.</p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER: the next project ============ -->
+  <footer class="footer footer-next">
+    <div class="footer-inner">
+      <img class="next-logo" data-enter src="images/treereq/flux-logo.webp" width="224" height="224" alt="">
+      <div class="next-text" data-enter>
+        <p class="label">NEXT UP</p>
+        <h2><span class="symbol" aria-hidden="true">✦</span> Flux</h2>
+        <p class="body">Training the brain’s sense of time with AI-assisted design.</p>
+      </div>
+      <a class="explore" href="flux.html" data-enter aria-label="Explore Flux">EXPLORE! <img src="images/echo/arrow-out.svg" alt=""></a>
+    </div>
+  </footer>
+
+  <div class="toast label" role="status"></div>
+  <div class="cursor" aria-hidden="true">
+    <img class="cursor-star" src="images/cursor.svg" alt="">
+    <img class="cursor-star-white" src="images/cursor-white.svg" alt="">
+    <span></span>
+  </div>
+
+  <script src="script.js" onerror="document.documentElement.className = ''; document.querySelector('.ghost')?.remove()"></script>
+</body>
+</html>
