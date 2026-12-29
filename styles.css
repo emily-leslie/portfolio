@@ -1251,29 +1251,29 @@ h1 .marker img { left: -.12em; top: .92em; }
   body { background: url(images/paper.png) left top / 360px, url(images/graph-paper.svg) left top, linear-gradient(#fff, #fff) #f8f6f2; }
 }
 /* iPhones: Safari keeps a plain strip free under the page, behind its toolbar, where nothing can
-   be drawn. Stickers cut off there look chopped in mid-air, so here they are whole: big and small
-   ones tossed loosely along the bottom. The footer's texture fades into the plain color. */
+   be drawn. Stickers cut off there look chopped in mid-air, so here they are whole: one size,
+   tossed loosely along the bottom. The footer's texture fades into the plain color. */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 699px) {
     .footer::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(#f8f6f200, #f8f6f2 75%); pointer-events: none; }
-    .footer:has(.pile) { padding-bottom: calc(24px + 100vw / 672 * 302); }
-    .place-0 { --x: 172; --y: 234; --s: 0.7; }
-    .place-1 { --x: 40; --y: 122; --s: 1.24; }
-    .place-2 { --x: 312; --y: 184; --s: 0.76; }
-    .place-3 { --x: 190; --y: 92; --s: 0.94; }
-    .place-4 { --x: 430; --y: 118; --s: 1.2; }
-    .place-5 { --x: 116; --y: 72; --s: 0.72; }
-    .place-6 { --x: 34; --y: 186; --s: 1.08; }
-    .place-7 { --x: 312; --y: 64; --s: 0.64; }
-    .place-8 { --x: 238; --y: 254; --s: 0.6; }
-    .footer-short .place-0 { --x: 172; --y: 226; --s: 0.72; }
-    .footer-short .place-1 { --x: 40; --y: 120; --s: 1.22; }
-    .footer-short .place-2 { --x: 62; --y: 250; --s: 0.64; }
-    .footer-short .place-3 { --x: 192; --y: 88; --s: 0.92; }
-    .footer-short .place-4 { --x: 334; --y: 114; --s: 1.18; }
-    .footer-short .place-5 { --x: 466; --y: 74; --s: 0.74; }
-    .footer-short .place-6 { --x: 446; --y: 196; --s: 0.66; }
-    .footer-short .place-7 { --x: 570; --y: 104; --s: 0.96; }
-    .footer-short .place-8 { --x: 270; --y: 238; --s: 0.6; }
+    .footer:has(.pile) { padding-bottom: calc(24px + 100vw / 672 * 336); }
+    .place-0 { --x: 128; --y: 250; --s: 0.9; }
+    .place-1 { --x: 30; --y: 150; --s: 0.9; }
+    .place-2 { --x: 268; --y: 168; --s: 0.9; }
+    .place-3 { --x: 150; --y: 88; --s: 0.9; }
+    .place-4 { --x: 420; --y: 196; --s: 0.9; }
+    .place-5 { --x: 160; --y: 104; --s: 0.9; }
+    .place-6 { --x: 22; --y: 176; --s: 0.9; }
+    .place-7 { --x: 356; --y: 86; --s: 0.9; }
+    .place-8 { --x: 130; --y: 268; --s: 0.9; }
+    .footer-short .place-0 { --x: 372; --y: 88; --s: 0.9; }
+    .footer-short .place-1 { --x: 26; --y: 140; --s: 0.9; }
+    .footer-short .place-2 { --x: 118; --y: 234; --s: 0.9; }
+    .footer-short .place-3 { --x: 142; --y: 88; --s: 0.9; }
+    .footer-short .place-4 { --x: 264; --y: 156; --s: 0.9; }
+    .footer-short .place-5 { --x: 398; --y: 216; --s: 0.9; }
+    .footer-short .place-6 { --x: 502; --y: 132; --s: 0.9; }
+    .footer-short .place-7 { --x: 612; --y: 88; --s: 0.9; }
+    .footer-short .place-8 { --x: 590; --y: 228; --s: 0.9; }
   }
 }
