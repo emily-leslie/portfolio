@@ -667,6 +667,28 @@ function showScreen(done) {
   $('.maker-thanks').hidden = !done;
 }
 
+/* Sticker made: the green screen melts in over the maker, then Emily and the words
+   float up one after the other. If the two screens differ in height, it glides too. */
+function smoothThanks() {
+  const maker = $('.maker'), edit = $('.maker-edit'), thanks = $('.maker-thanks');
+  const before = maker.offsetHeight;
+  showScreen(true);
+  if (calm) return;
+  const after = maker.offsetHeight, soft = 'cubic-bezier(.4, 0, .2, 1)';
+  edit.hidden = false;
+  maker.classList.add('melting');
+  const all = [
+    maker.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 650, easing: soft }),
+    thanks.animate([{ opacity: 0, height: `${before}px` }, { opacity: 1, height: `${after}px` }], { duration: 650, easing: soft }),
+    edit.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: 650 }),
+    ...[$('.thanks-me'), ...$$('.thanks-text p')].map((el, i) => el.animate(
+      [{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }],
+      { duration: 700, delay: 300 + i * 110, easing: 'cubic-bezier(.2, .8, .3, 1)', fill: 'backwards' })),
+  ];
+  const end = () => { maker.classList.remove('melting'); edit.hidden = !!mine; };
+  Promise.all(all.slice(0, 2).map((a) => a.finished)).then(end, end);
+}
+
 /* Peel off the maker, float over to the pile, hover, then press down */
 function stickOn(el, from, place) {
   if (calm) return;
@@ -778,7 +800,7 @@ $('.maker-done').addEventListener('click', async () => {
   remember(mine);
   drawPile();
   const el = placed.get('me');
-  showScreen(true);
+  smoothThanks();
   $('.maker-thanks p').focus({ preventScroll: true });
   stickOn(el, from, mine.place);
   $('.footer').scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });

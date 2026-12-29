@@ -247,7 +247,9 @@ h1 .marker img { left: -.12em; top: .92em; }
 .swatches img { display: block; width: 32px; height: 32px; border-radius: 50%; }
 
 /* thank-you screen */
-.maker-thanks { position: relative; height: 465px; background: var(--green); border-radius: 25px; color: #fff; animation: pop .35s ease; }
+.maker-thanks { position: relative; height: 465px; background: var(--green); border-radius: 25px; color: #fff; }
+.melting .maker-edit { position: absolute; inset: 0; min-height: 0; overflow: hidden; pointer-events: none; }
+.melting .maker-star { visibility: hidden; } /* it is already flying to the pile */
 .thanks-text { position: absolute; left: 35px; top: 263px; font: 400 16px/21px "Red Hat Display", sans-serif; white-space: nowrap; }
 .thanks-title { width: 208px; margin-bottom: 10px; font-size: 30px; font-weight: 800; line-height: 38px; letter-spacing: -.02em; white-space: normal; outline: 0; }
 .thanks-me { position: absolute; left: 235.76px; top: 94.76px; width: 222.44px; height: 206.7px; }
@@ -1249,11 +1251,27 @@ h1 .marker img { left: -.12em; top: .92em; }
   body { background: url(images/paper.png) left top / 360px, url(images/graph-paper.svg) left top, linear-gradient(#fff, #fff) #f8f6f2; }
 }
 /* iPhones: Safari keeps a plain strip free under the page, behind its toolbar, where nothing can
-   be drawn. A thin line marks that edge, so the stickers tuck behind it like they do behind the
-   bottom of the screen on a computer. Footers without stickers fade into the plain color. */
+   be drawn. Stickers cut off there look chopped in mid-air, so here they are whole and lie in a
+   heap along the bottom. The footer's texture fades into the plain color. */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 699px) {
-    .footer:has(.pile) { border-bottom: 1.5px solid var(--line); }
-    .footer:not(:has(.pile))::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(#f8f6f200, #f8f6f2 75%); pointer-events: none; }
+    .footer::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(#f8f6f200, #f8f6f2 75%); pointer-events: none; }
+    .footer:has(.pile) { padding-bottom: calc(24px + 100vw / 672 * 292); }
+    .place-0 { --x: 92; --y: 202; }
+    .place-1 { --x: 26; --y: 96; }
+    .place-2 { --x: 268; --y: 102; }
+    .place-3 { --x: 150; --y: 94; }
+    .place-4 { --x: 390; --y: 95; }
+    .place-5 { --x: 164; --y: 94; }
+    .place-6 { --x: 38; --y: 98; }
+    .place-7 { --x: 334; --y: 204; }
+    .place-8 { --x: 454; --y: 200; }
+    .footer-short .place-0 { --x: 96; --y: 200; }
+    .footer-short .place-2 { --x: 210; --y: 204; }
+    .footer-short .place-4 { --x: 380; }
+    .footer-short .place-5 { --x: 498; --y: 94; }
+    .footer-short .place-6 { --x: 264; --y: 98; }
+    .footer-short .place-7 { --x: 440; --y: 202; }
+    .footer-short .place-8 { --x: 324; --y: 200; }
   }
 }
