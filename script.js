@@ -906,14 +906,22 @@ function openComment(comment, open) {
   comment.classList.toggle('open', open);
   comment.setAttribute('aria-expanded', open);
 }
+/* a mouse opens a comment by hovering over it. A finger can't hover, so there a tap opens it
+   and a second tap closes it. */
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 comments.forEach((comment) => {
-  const mouse = (e) => e.pointerType === 'mouse';
+  const mouse = (e) => canHover && e.pointerType === 'mouse';
+  let byMouse = false, wasOpen = false;
   comment.addEventListener('pointerenter', (e) => { if (mouse(e)) openComment(comment, true); });
   comment.addEventListener('pointerleave', (e) => { if (mouse(e)) openComment(comment, false); });
   comment.addEventListener('focus', () => { if (comment.matches(':focus-visible')) openComment(comment, true); });
   comment.addEventListener('blur', () => openComment(comment, false));
-  /* fingers: tap to open, tap again to close */
-  comment.addEventListener('click', (e) => { if (!mouse(e)) openComment(comment, !comment.classList.contains('open')); });
+  /* what it was like just before the tap, as some browsers also open it by "focusing" it */
+  comment.addEventListener('pointerdown', (e) => { byMouse = mouse(e); wasOpen = comment.classList.contains('open'); });
+  comment.addEventListener('click', (e) => {
+    if (!e.detail) return openComment(comment, !comment.classList.contains('open')); /* Enter or space */
+    if (!byMouse) openComment(comment, !wasOpen);
+  });
 });
 if (comments.length) {
   onDocument('click', (e) => { if (!e.target.closest('.comment')) comments.forEach((c) => openComment(c, false)); });
