@@ -46,3 +46,13 @@
   } catch (e) {}
   page.style.cursor = ''; /* styles.css hides the mouse from here on */
 })();
+
+/* Microsoft Clarity: shows Emily how visitors use the site (clarity.microsoft.com).
+   Only on the real website, so test copies don't end up in the numbers. */
+if (/^(www\.)?emilyayson\.com$/.test(location.hostname)) {
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "100t2jhtqvx");
+}
