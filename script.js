@@ -1890,7 +1890,10 @@ async function goTo(url, scroll = 0, back = false) {
   }
   shownPath = location.pathname;
   document.title = next.title;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', next.querySelector('meta[name="description"]')?.content || '');
+  /* the new page's description, official address and link preview (phones share the official address) */
+  const about = 'meta[name="description"], link[rel="canonical"], meta[property^="og:"]';
+  document.head.querySelectorAll(about).forEach((old) => old.remove());
+  document.head.append(...[...next.head.querySelectorAll(about)].map((tag) => document.adoptNode(tag)));
   window.pageWas = was;
   window.loaderEnds = 0;
   document.documentElement.classList.add('skip-loader');
