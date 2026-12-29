@@ -1143,7 +1143,7 @@ onWindow('pageshow', (e) => {
 /* Once this page is done loading, fetch the first big pictures of the other pages,
    so they are ready the moment you go there */
 onceLoaded(() => setTimeout(() => {
-  ['me-portrait-2', 'sketchbook/move-in', 'sketchbook/winter-26', 'echo/hero', 'treereq/hero', 'flux/hero', 'card-echo', 'card-treereq'].forEach((name) => { new Image().src = `images/${name}.webp`; });
+  ['me-portrait-3', 'sketchbook/move-in', 'sketchbook/winter-26', 'echo/hero', 'treereq/hero', 'flux/hero', 'card-echo', 'card-treereq'].forEach((name) => { new Image().src = `images/${name}.webp`; });
 }, 1500));
 const setMenuClosed = () => { if (toggle) setMenu(false); };
 
