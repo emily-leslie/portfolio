@@ -567,18 +567,18 @@ h1 .marker img { left: -.12em; top: .92em; }
 .anim .problem.seen .problem-text > div { opacity: 1; translate: 0; transition: translate 1s .35s cubic-bezier(.16, .84, .3, 1), opacity .5s .35s; }
 
 /* scoping */
-.timeline { margin-top: 30px; }
+.timeline { padding: 24px; }
 /* the project plan: 15 equal columns, one per week. Each bar says which weeks it covers in echo.html */
 .gantt, .gantt ul { list-style: none; }
-.gantt { display: grid; grid-template: 46px 42px repeat(3, 50px) / repeat(15, minmax(0, 1fr)); row-gap: 22px; padding-bottom: 22px; }
-.gantt::before { content: ""; grid-area: 2/1/-1/-1; margin-bottom: -22px; background: linear-gradient(90deg, var(--line) 1px, #0000 0) -1px 0 / calc(100% / 15) 100% #fff; border: 1px solid var(--line); border-radius: 10px; }
+.gantt { display: grid; grid-template: 30px 36px 40px 54px / repeat(15, minmax(0, 1fr)); margin-inline: -2px; }
 .phase, .phase ul { display: contents; }
-.gantt-weeks { grid-area: 2/1/3/-1; display: grid; grid-template-columns: subgrid; align-items: center; border-bottom: 1px solid var(--line); font: 500 11px/16px "Red Hat Mono", monospace; letter-spacing: -.02em; text-align: center; color: var(--ink-soft); }
-.phase-name, .task { position: relative; display: grid; place-content: center; margin-inline: 4px; text-align: center; border-radius: 8px; }
-.phase-name { grid-row: 1; font: 600 15px/20px "Red Hat Text", sans-serif; background: var(--blue); }
-.task { font: 400 12px/16px "Red Hat Text", sans-serif; text-wrap: balance; background: color-mix(in srgb, var(--blue) 24%, #fff); }
+.gantt-weeks { grid-area: 2/1/3/-1; display: grid; grid-template-columns: subgrid; align-items: center; font: 500 12px/16px "Red Hat Mono", monospace; text-align: center; color: var(--ink-light); }
+.phase-name, .task { display: grid; place-content: center; margin-inline: 2px; text-align: center; border-radius: 5px; }
+.phase-name { grid-row: 1; font: 600 14px/20px "Red Hat Text", sans-serif; background: #dcd9d2; }
+.task { font: 400 13px/18px "Red Hat Text", sans-serif; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); }
+.task[style*=": 4/"] { margin-top: 14px; } /* space between the two rows */
+.task.demo { margin-left: 22%; } /* demo day: only the last week, with a little room for its name */
 .phase-name span, .task span { display: none; } /* the weeks in words, for phones */
-.task.demo::after { content: ""; position: absolute; right: -11px; top: -14px; width: 28px; height: 28px; background: url(images/echo/star-demo.svg) center / contain; rotate: 12deg; }
 .swipe img { width: 100%; height: auto; }
 
 /* design challenge 1 */
@@ -1112,9 +1112,8 @@ h1 .marker img { left: -.12em; top: .92em; }
   .option { padding-block: 20px; }
 }
 @media (max-width: 879px) and (min-width: 700px) {
-  .gantt-weeks { font-size: 10px; }
-  .phase-name, .task { margin-inline: 3px; }
-  .task { font-size: 11.5px; line-height: 15px; }
+  .timeline { padding: 20px; }
+  .task { font-size: 12px; }
   .round-head { flex-direction: column; gap: 10px; min-height: 106px; margin-bottom: 16px; }
   .peek-skill { padding-top: 18px; }
 }
@@ -1258,19 +1257,16 @@ h1 .marker img { left: -.12em; top: .92em; }
 /* People who ask their device for less motion get less motion */
 @media (max-width: 819px) {
   /* phones: a short list per phase, so nothing needs sideways scrolling */
-  .gantt { display: grid; grid-template: none; gap: 26px; padding: 0; }
-  .gantt::before, .gantt-weeks { display: none; }
+  .timeline { padding: 16px; }
+  .gantt { display: grid; grid-template: none; gap: 20px; margin: 0; }
+  .gantt-weeks { display: none; }
   .phase { display: block; }
-  .phase-name { display: flex; justify-content: space-between; margin: 0; padding: 10px 16px; font-size: 17px; line-height: 24px; }
-  .phase ul { display: block; }
-  .task { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 13px 16px; font-size: 16px; line-height: 22px; text-align: left; background: none; border-bottom: 1px solid var(--line); border-radius: 0; }
-  .task:last-child { border: 0; padding-bottom: 0; }
-  .phase-name span, .task span { display: block; flex: none; font: 500 13px/22px "Red Hat Mono", monospace; letter-spacing: -.02em; }
-  .phase-name span { line-height: 24px; }
-  .task span { color: var(--ink-soft); }
-  .task.demo { justify-content: flex-start; gap: 8px; }
-  .task.demo::after { position: static; order: 1; width: 24px; height: 24px; margin: -1px 0; }
-  .task.demo span { order: 2; margin-left: auto; }
+  .phase-name, .task, .task.demo, .task[style*=": 4/"] { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 8px 14px; text-align: left; }
+  .phase-name { font-size: 16px; line-height: 22px; }
+  .phase ul { display: grid; gap: 8px; margin-top: 8px; }
+  .phase .task { grid-area: auto !important; padding-block: 10px; font-size: 15px; line-height: 20px; }
+  .phase-name span, .task span { display: block; flex: none; font: 500 12px/20px "Red Hat Mono", monospace; letter-spacing: -.02em; color: var(--ink-soft); }
+  .phase-name span { line-height: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
