@@ -1047,7 +1047,8 @@ function swapWords(oldNav, glide) {
   });
 }
 /* Back home, the words just rearrange themselves: the one you were on slides back to its
-   place in the row, and the others spread out from around it as they fade in */
+   place in the row, and the others spread out from around it. Their letters rise in a soft
+   ripple, nearest word first, with a hint of their color (gentler than swapWords) */
 function spreadWords(oldNav, glide) {
   const old = oldNav ? findWords(oldNav) : [], fresh = findWords(nav);
   const middle = (box) => box.left + box.width / 2;
@@ -1056,17 +1057,28 @@ function spreadWords(oldNav, glide) {
   const from = shared ? middle(old.find((o) => o.word === shared.word).box) : to;
   old.forEach(({ el, word }) => {
     if (fresh.some((f) => f.word === word)) el.style.visibility = 'hidden';
-    else el.animate([{}, { opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' });
+    else letters(el).forEach((piece, k) => piece.animate([{}, { opacity: 0, transform: 'translateY(-9px)' }], { duration: 150, delay: k * 6, easing: 'ease-in', fill: 'forwards' }));
   });
+  const ripple = [...fresh].sort((a, b) => Math.abs(middle(a.box) - to) - Math.abs(middle(b.box) - to)).filter((f) => f !== shared);
   fresh.forEach(({ el, word, box }) => {
     const was = old.find((o) => o.word === word);
     if (was) {
       el.animate([{ translate: `${was.box.left - box.left}px ${was.box.top + was.box.height / 2 - box.top - box.height / 2}px` }, { translate: '0 0' }], glide);
-      el.querySelector('.nav-icon')?.animate([{ opacity: 0 }, {}], { duration: 300, delay: 220, fill: 'backwards' });
+      el.querySelector('.nav-icon')?.animate([{ opacity: 0, transform: 'scale(.5) rotate(-25deg)' }, {}], { duration: 420, delay: 200, easing: SPRING, fill: 'backwards' });
+      if (el.matches('.nav-name')) el.querySelector('img')?.animate([{ transform: 'rotate(-90deg)' }, {}], { duration: 600, easing: SPRING });
       return;
     }
-    if (!el.matches('.nav-toggle')) el.animate([{ translate: `${from + (middle(box) - to) * 0.72 - middle(box)}px 0` }, { translate: '0 0' }], glide);
-    el.animate([{ opacity: 0 }, {}], { duration: 360, delay: 130, easing: 'ease-out', fill: 'backwards' });
+    if (el.matches('.nav-toggle')) { el.animate([{ opacity: 0 }, {}], { duration: 360, delay: 130, easing: 'ease-out', fill: 'backwards' }); return; }
+    el.animate([{ translate: `${from + (middle(box) - to) * 0.72 - middle(box)}px 0` }, { translate: '0 0' }], glide);
+    const color = `var(${WORD_COLORS[word] || '--orange'})`, start = 110 + ripple.findIndex((f) => f.el === el) * 60;
+    el.querySelector('.nav-icon')?.animate([{ opacity: 0, transform: 'translateY(11px) rotate(-20deg)' }, {}], { duration: 460, delay: start - 20, easing: SPRING, fill: 'backwards' });
+    const rises = letters(el).filter((piece) => !piece.matches('img')).map((piece, k) => piece.animate([
+      { opacity: 0, color, transform: 'translateY(11px)' },
+      { opacity: 1, color, transform: 'translateY(-2px)', offset: 0.5 },
+      {},
+    ], { duration: 460, delay: start + k * 18, easing: 'ease-out', fill: 'backwards' }));
+    const tidy = () => el.querySelectorAll('.letters').forEach((box) => box.replaceWith(box.dataset.text));
+    Promise.all(rises.map((rise) => rise.finished)).then(tidy, tidy);
   });
 }
 /* splits an element's text into letters, and gives them back along with its pictures */
