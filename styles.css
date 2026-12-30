@@ -30,7 +30,7 @@ img { display: block; max-width: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 em { font-style: normal; color: var(--orange); }
-::selection { color: #20639c; background: #d9e9f8; } /* highlighted text: a deep --blue (easy to read) on a light tint of it */
+::selection { color: #c24a00; background: #fde8d6; } /* highlighted text: a rich, deep --orange on a light tint of it */
 :is(img, picture, video, svg)::selection { background: transparent; } /* only text, not pictures */
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 5px; }
 [hidden] { display: none !important; }
