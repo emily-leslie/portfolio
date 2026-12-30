@@ -226,7 +226,8 @@ tools.forEach((button) => button.addEventListener('click', () => {
   if (tool === 'erase') copyDoodle(); /* ready before the first stroke */
 }));
 
-/* When the page opens, the pencil draws the doodle. These points follow the middle
+/* The first time someone opens the site, the pencil draws the doodle. After that (coming back
+   from another page, or refreshing) the finished drawing is simply there. These points follow the middle
    of the doodle's line; the page only shows the part the pencil has reached. */
 const DOODLE = [[8, 12], [20, 36], [35, 51], [55, 64], [80, 73], [95, 75], [115, 72], [135, 64], [149, 50], [156, 32], [153, 15], [142, 9], [128, 13], [120, 26], [122, 43], [131, 58], [142, 67], [155, 71], [170, 72], [190, 68], [215, 63], [232, 62], [255, 65], [275, 69], [292, 73]];
 const doodle = $('.doodle');
@@ -278,7 +279,9 @@ function drawDoodle(delay) {
   pencil.classList.add('seen');
   step(performance.now());
 }
-hero.addEventListener('draw', (e) => (e.detail === null ? finishDrawing() : drawDoodle(e.detail)));
+let drawnBefore = !!window.pageWas;
+try { drawnBefore ||= !!sessionStorage.getItem('seen-drawing'); sessionStorage.setItem('seen-drawing', '1'); } catch (e) {}
+hero.addEventListener('draw', (e) => (e.detail === null || drawnBefore ? finishDrawing() : drawDoodle(e.detail)));
 
 let grab = null;
 pencil.pos = [0, 0];
