@@ -1846,6 +1846,29 @@ $$('.tabs').forEach((box) => {
   new ResizeObserver(again).observe(list);
   setTimeout(() => list.classList.add('glide'), 100);
 });
+
+/* ---------- Case study covers that move ----------
+   Each cover on the homepage has a short looping film on top of its picture. It is fetched
+   once the page is done loading, plays only while you can see it, and never plays for
+   visitors who asked their device for less motion or to save data: they keep the picture. */
+if (!calm && !navigator.connection?.saveData) onceLoaded(() => $$('.card-cover[data-film]').forEach((cover) => {
+  let film = null, seen = false;
+  const go = () => { if (seen && !document.hidden) film?.play().catch(() => {}); else film?.pause(); };
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !film) {
+      film = document.createElement('video');
+      Object.assign(film, { muted: true, loop: true, playsInline: true, preload: 'auto', src: cover.dataset.film });
+      film.setAttribute('playsinline', '');
+      film.setAttribute('muted', '');
+      film.setAttribute('aria-hidden', 'true');
+      film.addEventListener('playing', () => film.classList.add('playing'), { once: true });
+      cover.append(film);
+    }
+    seen = entry.intersectionRatio >= 0.4;
+    go();
+  }, { threshold: [0, 0.4] }).observe(cover);
+  onDocument('visibilitychange', go);
+}));
 }
 
 /* ---------- 14. Going from page to page without reloading ---------- */
