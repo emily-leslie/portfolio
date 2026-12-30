@@ -30,7 +30,7 @@ img { display: block; max-width: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 em { font-style: normal; color: var(--orange); }
-::selection { color: #443e39; background: #fbd9bb; } /* highlighted text: --ink on a light tint of --orange */
+::selection { color: #b04c06; background: #fde8d6; } /* highlighted text: a deep --orange (easy to read) on a light tint of it */
 :is(img, picture, video, svg)::selection { background: transparent; } /* only text, not pictures */
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 5px; }
 [hidden] { display: none !important; }
@@ -55,7 +55,8 @@ h3 { font: 700 22px/29px "Red Hat Display", sans-serif; letter-spacing: -.02em; 
 .art i img { width: 100%; height: 100%; }
 
 /* ============ LOADING SCRIBBLE ============ */
-.loader { position: fixed; inset: 0; z-index: 90; overflow: hidden; background: var(--green); pointer-events: none; animation: loader-out .35s 2s ease forwards; }
+/* it covers the page for the mouse too, so nothing hidden under it (DRAG ME!) reacts */
+.loader { position: fixed; inset: 0; z-index: 90; overflow: hidden; background: var(--green); animation: loader-out .35s 2s ease forwards; }
 .loader svg { position: absolute; left: 50%; top: 50%; width: max(100vw, 140.63vh); translate: -50% -50%; }
 .loader-reach { stroke: #fff; stroke-width: 215; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: scribble 1.5s .1s cubic-bezier(.4, .1, .45, 1) forwards; }
 /* then it spreads out until the whole screen is white */
