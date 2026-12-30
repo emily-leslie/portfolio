@@ -1852,19 +1852,9 @@ $$('.tabs').forEach((box) => {
    once the page is done loading, plays only while you can see it, and never plays for
    visitors who asked their device for less motion or to save data: they keep the picture. */
 if (!calm && !navigator.connection?.saveData) onceLoaded(() => $$('.card-cover[data-film]').forEach((cover) => {
-  let film = null, seen = false, waiting;
-  /* all the films are 10.2 seconds long. If another one is already playing, a new one waits
-     until it is at least 3.5 seconds apart from it, so two covers never move in step */
-  const LOOP = 10.2, APART = 3.5;
-  const go = () => {
-    clearTimeout(waiting);
-    if (!film) return;
-    if (!seen || document.hidden) { film.pause(); return; }
-    const other = film.currentTime ? null : $$('.card-cover video').find((v) => v !== film && !v.paused);
-    const at = other ? other.currentTime : APART;
-    const wait = at < APART ? APART - at : at > LOOP - APART ? LOOP - at + APART : 0;
-    if (wait) waiting = setTimeout(go, wait * 1000 + 20); else film.play().catch(() => {});
-  };
+  let film = null, seen = false;
+  /* the films are all 10.2 seconds long, so the ones that start together stay together */
+  const go = () => { if (seen && !document.hidden) film?.play().catch(() => {}); else film?.pause(); };
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting && !film) {
       film = document.createElement('video');
