@@ -816,11 +816,11 @@ h1 .marker img { left: -.12em; top: .92em; }
 
 /* the next project */
 .footer.footer-next { margin-top: 116px; padding: 0 var(--side); }
-.next { display: grid; grid-template-columns: minmax(0, 520fr) minmax(0, 620fr); gap: 60px; max-width: 1220px; height: 490px; margin: 0 auto; }
+.next-up { display: grid; grid-template-columns: minmax(0, 520fr) minmax(0, 620fr); gap: 60px; max-width: 1220px; height: 490px; margin: 0 auto; }
 .next-text { max-width: 520px; padding-top: 104px; }
-.next h2 { margin: 14px 0; font-size: 52px; line-height: 62px; }
-.next .symbol { color: var(--orange); }
-.next .body { margin-bottom: 32px; color: var(--ink-soft); }
+.next-up h2 { margin: 14px 0; font-size: 52px; line-height: 62px; }
+.next-up .symbol { color: var(--orange); }
+.next-up .body { margin-bottom: 32px; color: var(--ink-soft); }
 .explore { display: inline-flex; align-items: center; justify-content: center; gap: 15px; height: 54px; padding: 0 30px; border-radius: 100px; font: 700 16px/19px "Red Hat Mono", monospace; letter-spacing: -.02em; color: var(--cream); background: var(--ink-soft); transition: background .3s, transform .35s cubic-bezier(.3, 1.6, .6, 1); }
 .explore img { transition: translate .3s; }
 /* a photo of the next project, tilted and cut off by the bottom of the page. It stands up straight when you point at the footer */
@@ -828,12 +828,12 @@ h1 .marker img { left: -.12em; top: .92em; }
 .next-card img { width: 100%; height: auto; }
 .next-card .card-cover { border-radius: 12px; }
 .next-photo { padding: 10px; border-radius: 22px; background: #fff; box-shadow: 0 14px 44px #443e3929; transform: translateY(66px) rotate(5deg); transition: transform .6s cubic-bezier(.3, 1.25, .5, 1); }
-.next:focus-visible { outline-offset: -8px; border-radius: 60px; }
-.next:focus-visible .next-photo { transform: none; }
+.next-up:focus-visible { outline-offset: -8px; border-radius: 60px; }
+.next-up:focus-visible .next-photo { transform: none; }
 @media (hover: hover) {
-  .next:hover .next-photo { transform: none; }
-  .next:hover .explore { background: var(--ink); transform: scale(1.04); }
-  .next:hover .explore img { translate: 2px -2px; }
+  .next-up:hover .next-photo { transform: none; }
+  .next-up:hover .explore { background: var(--ink); transform: scale(1.04); }
+  .next-up:hover .explore img { translate: 2px -2px; }
 }
 
 
@@ -1121,7 +1121,7 @@ h1 .marker img { left: -.12em; top: .92em; }
   .option { padding-block: 20px; }
 }
 @media (max-width: 1099px) and (min-width: 700px) {
-  .next { gap: 40px; height: 390px; }
+  .next-up { gap: 40px; height: 390px; }
   .next-text { padding-top: 68px; }
 }
 @media (max-width: 879px) and (min-width: 700px) {
@@ -1255,10 +1255,10 @@ h1 .marker img { left: -.12em; top: .92em; }
   .feature .recording { height: 280px; }
 
   .footer.footer-next { margin-top: 92px; padding: 0 20px; }
-  .next { display: block; height: auto; }
+  .next-up { display: block; height: auto; }
   .next-text { max-width: none; padding-top: 48px; }
-  .next h2 { margin: 12px 0; font-size: 38px; line-height: 46px; }
-  .next .body { margin-bottom: 24px; }
+  .next-up h2 { margin: 12px 0; font-size: 38px; line-height: 46px; }
+  .next-up .body { margin-bottom: 24px; }
   .explore { display: flex; }
   .next-card { width: 100%; max-width: 480px; margin: 44px auto -26px; }
   .next-card .card-cover { border-radius: 10px; }
