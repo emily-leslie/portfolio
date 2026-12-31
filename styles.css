@@ -815,7 +815,7 @@ h1 .marker img { left: -.12em; top: .92em; }
 .feature li b { font-weight: 600; }
 
 /* the next project */
-.footer-next { margin-top: 116px; padding: 0; }
+.footer.footer-next { margin-top: 116px; padding: 0; }
 .next { display: block; height: 560px; padding-top: 56px; text-align: center; }
 .next > h2 { margin-top: 10px; font-size: 52px; line-height: 62px; }
 .next .symbol { color: var(--orange); }
