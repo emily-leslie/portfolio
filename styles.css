@@ -825,11 +825,13 @@ h1 .marker img { left: -.12em; top: .92em; }
 .explore img { transition: translate .3s; }
 /* a photo of the next project, tilted and cut off by the bottom of the page. It stands up straight when you point at the footer */
 .next-card { align-self: end; margin-bottom: 52px; }
-.next-card img { width: 100%; height: auto; padding: 10px; border-radius: 22px; background: #fff; box-shadow: 0 14px 44px #443e3929; transform: translateY(66px) rotate(5deg); transition: transform .6s cubic-bezier(.3, 1.25, .5, 1); }
+.next-card img { width: 100%; height: auto; }
+.next-card .card-cover { border-radius: 12px; }
+.next-photo { padding: 10px; border-radius: 22px; background: #fff; box-shadow: 0 14px 44px #443e3929; transform: translateY(66px) rotate(5deg); transition: transform .6s cubic-bezier(.3, 1.25, .5, 1); }
 .next:focus-visible { outline-offset: -8px; border-radius: 60px; }
-.next:focus-visible .next-card img { transform: none; }
+.next:focus-visible .next-photo { transform: none; }
 @media (hover: hover) {
-  .next:hover .next-card img { transform: none; }
+  .next:hover .next-photo { transform: none; }
   .next:hover .explore { background: var(--ink); transform: scale(1.04); }
   .next:hover .explore img { translate: 2px -2px; }
 }
@@ -1259,7 +1261,8 @@ h1 .marker img { left: -.12em; top: .92em; }
   .next .body { margin-bottom: 24px; }
   .explore { display: flex; }
   .next-card { width: 100%; max-width: 480px; margin: 44px auto -26px; }
-  .next-card img { padding: 8px; border-radius: 18px; transform: rotate(4deg); }
+  .next-card .card-cover { border-radius: 10px; }
+  .next-photo { padding: 8px; border-radius: 18px; transform: rotate(4deg); }
 }
 
 @media (max-width: 379px) {

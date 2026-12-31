@@ -1848,7 +1848,7 @@ $$('.tabs').forEach((box) => {
 });
 
 /* ---------- Case study covers that move ----------
-   Each cover on the homepage has a short looping film on top of its picture. It is fetched
+   Each cover (on the homepage, and in the case studies' footers) has a short looping film on top of its picture. It is fetched
    once the page is done loading, plays only while you can see it, and never plays for
    visitors who asked their device for less motion or to save data: they keep the picture. */
 if (!calm && !navigator.connection?.saveData) onceLoaded(() => $$('.card-cover[data-film]').forEach((cover) => {
