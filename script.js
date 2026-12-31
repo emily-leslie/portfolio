@@ -975,7 +975,7 @@ onWindow('scroll', () => {
 function arrive(was) {
   page.classList.remove('arriving');
   const ghost = document.querySelector('.ghost');
-  if (!was || !moving) return ghost?.remove();
+  if (!was || !moving || was.grown) return ghost?.remove();
   const fade = (el, from, to, duration, easing = 'ease') => el?.animate([{ opacity: from }, { opacity: to }], { duration, easing, fill: to ? 'none' : 'forwards' });
   if (ghost) {
     ['main', '.footer'].forEach((part) => {
@@ -1847,6 +1847,40 @@ $$('.tabs').forEach((box) => {
   setTimeout(() => list.classList.add('glide'), 100);
 });
 
+/* ---------- The next case study, peeking into the footer ----------
+   The top of the next page (its menu and intro), made smaller. When you click it, it grows
+   until it is the page (growInto, in section 14). */
+const nextUp = $('.next');
+if (nextUp) {
+  const frame = nextUp.querySelector('.next-page'), sheet = frame.querySelector('.next-sheet');
+  const fit = () => {
+    sheet.style.width = `${page.clientWidth}px`;
+    sheet.style.height = `${Math.max(innerHeight, 900)}px`;
+    sheet.style.setProperty('--fit', frame.offsetWidth / page.clientWidth);
+  };
+  fit();
+  onWindow('resize', fit);
+  const fill = new IntersectionObserver(async ([entry]) => {
+    if (!entry.isIntersecting) return;
+    fill.disconnect();
+    try {
+      if (!canSwap) throw new Error('opened as a file');
+      const next = new DOMParser().parseFromString(await getPage(nextUp.href), 'text/html');
+      const main = next.querySelector('main'), intro = main.querySelector('.case-intro');
+      main.replaceChildren(intro);
+      [main, ...main.querySelectorAll('*')].forEach((el) => ['id', 'data-enter', 'data-wait'].forEach((name) => el.removeAttribute(name)));
+      sheet.replaceChildren(document.adoptNode(next.querySelector('.nav')), document.adoptNode(main));
+    } catch (e) { /* no connection, or opened as a plain file: its cover instead */
+      const cover = new Image();
+      cover.className = 'next-cover';
+      cover.alt = '';
+      cover.src = frame.dataset.cover;
+      sheet.replaceChildren(cover);
+    }
+  }, { rootMargin: '1500px' });
+  fill.observe(nextUp);
+}
+
 /* ---------- Case study covers that move ----------
    Each cover on the homepage has a short looping film on top of its picture. It is fetched
    once the page is done loading, plays only while you can see it, and never plays for
@@ -1909,7 +1943,7 @@ function getPage(url) {
 }
 
 let trip = 0, shownPath = location.pathname;
-async function goTo(url, scroll = 0, back = false) {
+async function goTo(url, scroll = 0, back = false, grown = false) {
   const mine = ++trip;
   let next;
   try {
@@ -1921,6 +1955,7 @@ async function goTo(url, scroll = 0, back = false) {
   }
   if (mine !== trip) return; /* something else was clicked in the meantime */
   const was = window.describePage();
+  was.grown = grown; /* the next page is already on screen, so nothing needs to fade */
   window.leavePage();
   if (!back) {
     history.scrollRestoration = 'manual';
@@ -1937,7 +1972,8 @@ async function goTo(url, scroll = 0, back = false) {
   window.loaderEnds = 0;
   document.documentElement.classList.add('skip-loader');
   document.querySelectorAll('.ghost').forEach((old) => old.remove());
-  window.showLastPage(was);
+  if (grown) next.querySelectorAll('.case-intro [data-enter]').forEach((el) => el.removeAttribute('data-enter'));
+  else window.showLastPage(was);
   document.body.replaceWith(document.adoptNode(next.body));
   const target = location.hash && document.getElementById(location.hash.slice(1));
   scrollTo({ top: target && !back ? target.getBoundingClientRect().top - 90 : scroll, behavior: 'instant' });
@@ -1950,6 +1986,36 @@ async function goTo(url, scroll = 0, back = false) {
   tidyLinks();
 }
 
+/* the next case study in the footer grows until it fills the screen, then the real page takes its place */
+let growing = false;
+async function growInto(link) {
+  if (growing) return;
+  growing = true;
+  const sheet = link.querySelector('.next-sheet'), from = sheet.getBoundingClientRect(), wide = sheet.offsetWidth;
+  const cover = document.createElement('div');
+  cover.className = 'next-grow';
+  cover.inert = true;
+  cover.append(sheet.cloneNode(true));
+  const copy = cover.firstElementChild;
+  document.documentElement.append(cover);
+  const small = from.width / wide, round = `${24 / small}px`;
+  const grow = copy.animate([
+    { transformOrigin: '0 0', transform: `translate(${from.left}px, ${from.top}px) scale(${small})`, borderRadius: `${round} ${round} 0 0` },
+    { transformOrigin: '0 0', transform: 'none', borderRadius: '0' },
+  ], { duration: 750, easing: 'cubic-bezier(.6, 0, .15, 1)' });
+  try {
+    await grow.finished;
+    await goTo(link.href, 0, false, true);
+    /* wait for the big picture, so nothing blinks */
+    const picture = document.querySelector('.case-hero');
+    await Promise.race([picture?.decode().catch(() => {}), new Promise((ok) => { setTimeout(ok, 1200); })]);
+    await new Promise((ok) => { requestAnimationFrame(() => requestAnimationFrame(ok)); });
+  } finally {
+    cover.remove();
+    growing = false;
+  }
+}
+
 startPage();
 tidyLinks();
 if (canSwap) {
@@ -1957,7 +2023,8 @@ if (canSwap) {
     const link = linkToPage(e);
     if (!link) return;
     e.preventDefault();
-    goTo(link.href);
+    if (link.matches('.next') && link.querySelector('.next-sheet main') && document.documentElement.classList.contains('anim')) growInto(link);
+    else goTo(link.href);
   });
   const early = (e) => { const link = e.target.closest?.('a[href]'); if (link && isPage(link)) getPage(link.href); };
   document.addEventListener('pointerover', early, { passive: true });

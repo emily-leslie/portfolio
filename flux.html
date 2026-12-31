@@ -261,15 +261,13 @@
 
   <!-- ============ FOOTER: the next project ============ -->
   <footer class="footer footer-next">
-    <div class="footer-inner">
-      <img class="next-logo" data-enter src="images/flux/echo-logo.webp" width="224" height="224" alt="">
-      <div class="next-text" data-enter>
-        <p class="label">NEXT UP</p>
-        <h2><span class="symbol" aria-hidden="true">✦</span> <span class="wide-only">Ending Community Homelessness Coalition (</span>ECHO<span class="wide-only">)</span></h2>
-        <p class="body">A website redesign that makes homelessness resources easier to find.</p>
-      </div>
-      <a class="explore" href="echo.html" data-enter aria-label="Explore Ending Community Homelessness Coalition (ECHO)">EXPLORE! <img src="images/echo/arrow-out.svg" alt=""></a>
-    </div>
+    <!-- the top of the next page is filled in by script.js (section 13), so it always matches the real one -->
+    <a class="next" href="echo.html" aria-label="Next up: ECHO">
+      <p class="label" data-enter>NEXT UP</p>
+      <h2 data-enter><span class="symbol" aria-hidden="true">✦</span> ECHO</h2>
+      <p class="label next-hint" data-enter><span>CLICK TO OPEN</span><span>TAP TO OPEN</span><span>LET’S GO!</span> ↑</p>
+      <div class="next-page" data-enter data-cover="images/card-echo.webp"><div class="next-sheet" inert></div></div>
+    </a>
   </footer>
 
   <div class="toast label" role="status"></div>
