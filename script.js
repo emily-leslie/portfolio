@@ -1850,11 +1850,22 @@ $$('.tabs').forEach((box) => {
 /* ---------- Case study covers that move ----------
    Each cover (on the homepage, and in the case studies' footers) has a short looping film on top of its picture. It is fetched
    once the page is done loading, plays only while you can see it, and never plays for
-   visitors who asked their device for less motion or to save data: they keep the picture. */
+   visitors who asked their device for less motion or to save data: they keep the picture.
+   iPhones in Low Power Mode refuse to play films, so they get the same thing as a moving image. */
 if (!calm && !navigator.connection?.saveData) onceLoaded(() => $$('.card-cover[data-film]').forEach((cover) => {
   let film = null, seen = false;
   /* the films are all 10.2 seconds long, so the ones that start together stay together */
-  const go = () => { if (seen && !document.hidden) film?.play().catch(() => {}); else film?.pause(); };
+  const go = () => { if (seen && !document.hidden) film?.play?.().catch((e) => { if (e.name === 'NotAllowedError') useImage(); }); else film?.pause?.(); };
+  const useImage = () => {
+    if (film.tagName === 'IMG') return;
+    film.remove();
+    film = new Image();
+    film.className = 'film';
+    film.alt = '';
+    film.addEventListener('load', () => film.classList.add('playing')); /* (section 10 uses onload) */
+    film.src = cover.dataset.film.replace(/videos\/(.*)\.mp4.*/, 'images/$1-moving.webp');
+    cover.append(film);
+  };
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting && !film) {
       film = document.createElement('video');
