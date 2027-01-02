@@ -222,9 +222,11 @@ h1 .marker img { left: -.12em; top: .92em; }
 /* sticker maker */
 .maker { position: relative; flex: none; width: 493px; }
 .maker-edit { display: flex; flex-direction: column; align-items: center; gap: 25px; padding: 30px; background: #fff; border: 1.5px solid var(--line); border-radius: 25px; }
-.maker-title { display: flex; align-items: center; gap: 65px; font: 700 14px/19px "Red Hat Display", sans-serif; letter-spacing: -.02em; color: var(--ink-light); }
-.maker-done { flex: none; border-radius: 50%; transition: transform .2s; }
-.maker-done:hover { transform: scale(1.15); }
+.maker-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 430px; max-width: 100%; font: 700 14px/19px "Red Hat Display", sans-serif; letter-spacing: -.02em; color: var(--ink-light); }
+.maker-done { position: relative; flex: none; margin-block: -4px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 16px; border-radius: 100px; font: 700 14px/19px "Red Hat Mono", monospace; letter-spacing: -.02em; color: var(--ink); background: var(--green); transition: transform .35s cubic-bezier(.3, 1.6, .6, 1), background .3s; }
+.maker-done::before { content: ""; position: absolute; inset: -6px; } /* a little easier to tap */
+.maker-done:hover { transform: scale(1.06); background: #a9c75f; }
+.maker-done svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .maker-stage { position: relative; width: 178.35px; height: 176.35px; }
 .maker-star { position: absolute; left: 17px; top: 16px; width: 144.35px; height: 144.35px; }
 .maker-star svg { position: absolute; overflow: visible; width: 100%; height: 100%; }
@@ -1013,7 +1015,7 @@ h1 .marker img { left: -.12em; top: .92em; }
   .footer { margin-top: 67px; padding: 48px 20px 130px; border-radius: 50px 50px 0 0; }
   .maker { width: 100%; max-width: 493px; }
   .maker-edit { padding: 20px 16px; }
-  .maker-title { width: 100%; gap: 12px; }
+  .maker-title { width: 100%; }
   .maker-title p { flex: 1; }
   .maker-window { width: 100%; }
   .maker-tabs { padding: 0 6px; }
